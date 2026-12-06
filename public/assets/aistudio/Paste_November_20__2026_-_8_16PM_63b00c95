@@ -1,0 +1,1030 @@
+# MONIKA INDUSTRIES ERP – ADVANCED ORDER CONTROL, VILLAGE ROUTE MANAGEMENT, BILLING, PACKING, COLLECTION CLOSING, DELIVERY OTP & ADMIN LIVE CONTROL
+
+Inspect my existing ERP project and implement the following changes in the existing system. These requirements are important corrections and additions to the previous ERP instructions.
+
+Do not create duplicate modules. Integrate everything into the existing Shopkeeper, Salesman, Biller, Packer, Delivery Boy, Admin and Super Admin panels.
+
+Preserve existing working features, database records and permissions.
+
+---
+
+# 1. BILLER PANEL – SMART BILLING & PACKING WORKFLOW
+
+The Biller panel must automatically understand whether an order has already been packed by the Packer.
+
+## A. Automatic Packer Status Detection
+
+When Biller opens an order, the system must check its actual packing status from the database.
+
+Create these order statuses:
+
+- New Order
+- Order Approved
+- Waiting for Billing
+- Bill Created
+- Waiting for Packing
+- Packing Assigned
+- Packing in Progress
+- Packing Completed
+- Packing Correction Required
+- Ready for Dispatch
+- Assigned to Delivery Boy
+- Out for Delivery
+- Delivered
+- Partially Delivered
+- Delivery Failed
+- Cancelled
+
+## B. If Packer Has Already Packed the Order
+
+If the Packer has completed packing:
+
+- Show a clear Packing Completed status.
+- Do not show the Self Packing option.
+- Display the Packer's name.
+- Display Packer Employee ID.
+- Display packing completion date and time.
+- Display packing start time.
+- Display packed product-wise quantities.
+- Display carton count and loose pieces.
+- Display outer carton / sack / package details.
+- Display any shortage, damage or replacement remarks.
+- Display packing photographs, if uploaded.
+- Show packing verification status.
+- Show packing history.
+
+Example:
+
+Order MI-1025
+
+<escape>
+Packing Status: COMPLETED
+Packed By: Employee Name
+Employee ID: PK-001
+Packing Started: 11:15 AM
+Packing Completed: 11:42 AM
+Total Cartons: 8
+Loose Pieces: 25
+</escape>
+
+The Biller must immediately know who packed the goods and when.
+
+## C. If Packer Has Not Packed the Order
+
+If no Packer has completed packing:
+
+- Show Assign Packer option.
+- Show Packing Pending status.
+- Show Self Packing option only if Admin has enabled it for that Biller.
+- Biller can select Self Packing.
+- Record Biller's Employee ID as the person who packed the order.
+- Record packing start and completion times.
+- Record quantities and packaging details.
+- Maintain complete packing history.
+
+Never show Self Packing when the order is already packed.
+
+If packing is in progress, show the current Packer and status. Do not allow Biller to silently take over. A takeover must require permission and a recorded reason.
+
+## D. Packing Verification
+
+Biller can:
+- View packing details.
+- Verify packing.
+- Report a mismatch.
+- Request correction.
+- Reopen packing only with permission.
+- Record shortage or damaged goods.
+
+Every correction must have an employee ID, date, time and reason.
+
+---
+
+# 2. SALESMAN – VILLAGE ASSIGNMENT & DAILY MARKET VISIT SYSTEM
+
+Create a complete Village and Route Assignment Management System.
+
+## A. Admin Village Management
+
+Admin must have a separate menu:
+
+Village & Route Management
+
+Submenus:
+- Add Village
+- Edit Village
+- Delete / Deactivate Village
+- Village List
+- Assign Village to Salesman
+- Reassign Village
+- Assign Shops to Village
+- Village-wise Shop List
+- Village Visit Schedule
+- Visit Frequency
+- Route Management
+- Village History
+- Village Performance Report
+
+Admin can assign one or multiple villages to a Salesman.
+
+Admin can also assign specific shops within a village.
+
+Prevent accidental duplicate assignments and show an alert if the same village or shop is already assigned to another Salesman.
+
+Allow Admin to configure:
+- Daily route
+- Weekly route
+- Fortnightly route
+- Custom visit schedule
+- Preferred visit day
+- Visit frequency
+- Route priority
+
+## B. Salesman Daily Village Dashboard
+
+When a Salesman logs in, the dashboard must automatically show today's assigned villages and shops.
+
+Example:
+
+<escape>
+TODAY'S MARKET PLAN
+
+Village: Village A
+Total Assigned Shops: 35
+Visited: 12
+Pending: 23
+Orders Received: 8
+No Order: 4
+Not Visited: 23
+</escape>
+
+Show a live progress bar.
+
+<escape>
+Today's Visit Progress: 12 / 35 Shops
+</escape>
+
+The dashboard must automatically update when a visit is completed.
+
+## C. Today's Shop Visit List
+
+When Salesman opens today's village, show all shops assigned for that village.
+
+Each shop should display:
+- Shop Name
+- Owner Name
+- Mobile Number
+- Address
+- Last Visit Date
+- Last Order Date
+- Previous Order Summary (if authorized)
+- Today's Visit Status
+- Order Status
+- Follow-up Status
+
+Visit statuses:
+- Pending
+- Visited
+- Order Received
+- No Order
+- Shop Closed
+- Shopkeeper Not Available
+- Visit Rescheduled
+- Not Visited
+
+Salesman can open each shop and:
+- Call Shopkeeper.
+- Open navigation.
+- Mark visit started.
+- Book order.
+- Mark no order with reason.
+- Add visit remarks.
+- Schedule follow-up.
+
+## D. Live Daily Progress
+
+Show these counts on the Salesman dashboard:
+
+- Total Villages Assigned Today
+- Villages Completed
+- Villages Pending
+- Total Shops Assigned
+- Shops Visited
+- Shops Pending
+- Orders Received
+- No Order Shops
+- Shops Closed
+- Follow-ups Pending
+
+Update these numbers automatically.
+
+Admin should be able to see this progress live.
+
+## E. Unvisited Shop Alerts
+
+If a Salesman completes his day without visiting all assigned shops:
+
+- Show pending shop count.
+- Ask for reasons.
+- Allow rescheduling.
+- Show the incomplete visit report to Admin.
+
+Salesman must not be able to mark a shop as visited without recording the required visit activity.
+
+GPS or photo verification should be optional and controlled by Admin, subject to device permissions and applicable privacy requirements.
+
+## F. Salesman Assignment History
+
+Maintain:
+- Who assigned the village.
+- Which Salesman received the assignment.
+- Assignment date.
+- Effective date.
+- Reassignment history.
+- Previous Salesman.
+- Reason for reassignment.
+
+---
+
+# 3. ORDER MODIFICATION LOCK – SHOPKEEPER & SALESMAN
+
+Implement a strict order modification rule.
+
+An order created by a Shopkeeper or Salesman can be modified only until the first of these events occurs:
+
+1. Billing is created.
+2. Packing is started or completed.
+
+As soon as either event occurs, automatically remove or disable the normal Edit Order option for both Shopkeeper and Salesman.
+
+## Before Billing and Packing
+
+Allow:
+- Add products.
+- Remove products.
+- Change quantities.
+- Change carton / loose quantity.
+- Update remarks.
+- Save changes.
+- Resubmit order.
+
+Record order revision history.
+
+## After Billing or Packing Starts
+
+- Disable normal editing.
+- Show a clear message: "Order is locked because billing or packing has started."
+- Do not allow Shopkeeper or Salesman to modify it directly.
+- Provide a Correction / Modification Request option if Admin enables it.
+
+## Admin Override
+
+Admin can unlock an order only through a controlled process.
+
+Require:
+- Reason for unlocking.
+- Admin identity.
+- Date and time.
+- Previous order details.
+- New order details.
+- Impact on invoice and packing.
+- Approval / correction history.
+
+If an invoice already exists, do not silently change invoice data. Require proper invoice correction or cancellation and re-issuance according to the official BUSY accounting process.
+
+---
+
+# 4. ADMIN – COMPLETE ORDER, BILLING & PACKING MONITORING
+
+Admin must have a central Order Control Centre.
+
+Admin should be able to view all orders, including:
+
+- Shopkeeper self-booked orders.
+- Salesman-booked orders.
+- Orders entered by Biller.
+- Orders received from every Salesman.
+- Orders from every village.
+- All pending and completed orders.
+
+## Admin Order Dashboard
+
+Display:
+
+- Total Orders Today
+- Shopkeeper Self Orders
+- Salesman Orders
+- Orders Pending Billing
+- Bills Created
+- Packing Pending
+- Packing in Progress
+- Packing Completed
+- Ready for Dispatch
+- Assigned to Delivery Boy
+- Out for Delivery
+- Delivered
+- Failed Delivery
+- Cancelled Orders
+
+## Order Details
+
+For every order, Admin must see:
+
+- Order Number
+- Shopkeeper
+- Village
+- Salesman Name
+- Order Source
+- Order Date
+- Order Time
+- Product Details
+- Order Amount
+- Billing Status
+- BUSY Invoice Number
+- Invoice Date
+- Invoice PDF
+- Packer Name
+- Packing Status
+- Packing Completion Time
+- Delivery Boy Name
+- Delivery Assignment Time
+- Delivery Status
+- Actual Delivery Time
+- Collection Details
+- Modification History
+
+## Admin Actions
+
+According to permissions, Admin can:
+- Update order status.
+- Change assigned Packer.
+- Change assigned Delivery Boy.
+- Update village assignment.
+- Reassign Salesman.
+- Unlock order.
+- Request billing correction.
+- Request packing correction.
+- Update delivery status with a recorded reason.
+- View all histories.
+
+Do not allow Admin changes to overwrite previous history.
+
+---
+
+# 5. BILLER – SALESMAN-WISE ORDER PENDING CONTROL
+
+Create a dedicated Biller menu:
+
+Salesman-wise Order Management
+
+Show each Salesman separately.
+
+Example:
+
+<escape>
+Salesman A
+Total Orders: 25
+Bill Pending: 4
+Packing Pending: 5
+Packing Completed: 10
+Ready for Delivery: 3
+Delivered: 3
+
+Salesman B
+Total Orders: 18
+Bill Pending: 2
+Packing Pending: 3
+Packing Completed: 8
+Ready for Delivery: 2
+Delivered: 3
+</escape>
+
+Allow Biller to:
+- Open Salesman-wise order list.
+- View order details.
+- Filter pending billing.
+- Filter pending packing.
+- Filter completed packing.
+- View delivery pending.
+- View cancelled orders.
+- View order history.
+
+Also create a separate section:
+
+Shopkeeper Self Orders
+
+Biller must see all orders placed directly by Shopkeepers, separately from Salesman orders.
+
+Filters:
+- Order Source
+- Salesman
+- Village
+- Shopkeeper
+- Order Date
+- Billing Status
+- Packing Status
+- Delivery Status
+
+---
+
+# 6. BILLER – SALESMAN-WISE DAILY PAYMENT CLOSING
+
+This is a very important feature.
+
+Create a dedicated menu:
+
+Daily Employee Collection Closing
+
+Biller must be able to collect and verify each Salesman's daily payment account separately.
+
+## A. Salesman-wise Collection Summary
+
+Example:
+
+<escape>
+Salesman A
+Cash Collected: ₹8,000
+UPI Collected: ₹5,000
+Bank Transfer: ₹2,000
+Cheque: ₹1,000
+Total Collection: ₹16,000
+Cash Submitted: ₹8,000
+Cash Verified: Pending
+UPI Verified: Pending
+Closing Status: OPEN
+</escape>
+
+Display a separate account for every Salesman.
+
+## B. Salesman Daily Closing Submission
+
+Salesman should submit daily closing containing:
+
+- Total Cash Collected.
+- Total UPI Collected.
+- Total Bank Transfer.
+- Total Cheque.
+- Payment-wise references.
+- Cash submitted to Biller.
+- Pending cash.
+- Remarks.
+- Submission date and time.
+
+## C. Biller Verification
+
+Biller can:
+- Open each Salesman's closing.
+- Verify cash received.
+- Verify UPI references.
+- Verify bank transfer references.
+- Verify cheque details.
+- Record actual cash received.
+- Mark cash as received.
+- Record shortage.
+- Record excess amount.
+- Add discrepancy remarks.
+- Reject incorrect closing.
+- Request clarification.
+- Reopen only with permission.
+
+## D. Closing Status
+
+- Open
+- Submitted by Salesman
+- Pending Biller Verification
+- Partially Verified
+- Verified
+- Discrepancy Found
+- Reconciliation Pending
+- Closed
+
+Once closed, ordinary editing must be disabled.
+
+Any correction after closing must require Admin permission and an audit entry.
+
+## E. Employee-wise Collection History
+
+Maintain historical records by:
+- Salesman
+- Date
+- Payment Mode
+- Amount
+- Order / Invoice Reference
+- Shopkeeper
+- Collection Entry
+- Biller Verification
+- Closing Status
+
+Allow date filters to view old records.
+
+Add daily, weekly and monthly reports.
+
+## F. Collection Accuracy
+
+Never confuse:
+- Order Value
+- Invoice Amount
+- Amount Collected
+- Amount Handed Over
+- Amount Verified
+- Outstanding Amount
+
+Keep each figure separate.
+
+Do not automatically treat an order amount as a received payment.
+
+Prevent duplicate payment references where technically possible.
+
+---
+
+# 7. DELIVERY BOY – OTP-BASED DELIVERY CONFIRMATION
+
+Implement a secure OTP-based delivery system.
+
+## A. Delivery Process
+
+1. Delivery Boy opens assigned order.
+2. Delivery Boy reaches the shop.
+3. Delivery Boy confirms actual delivered quantity.
+4. System sends a Delivery Confirmation OTP to the Shopkeeper's registered mobile number.
+5. Shopkeeper shares the OTP with the Delivery Boy.
+6. Delivery Boy enters the OTP.
+7. Backend verifies the OTP.
+8. Only after successful verification does the delivery become OTP Verified.
+
+IMPORTANT: Sending the OTP must not automatically mark the delivery as verified.
+
+## B. Delivery OTP SMS Message
+
+Use a clear, professional and neutral message.
+
+Suggested Hindi message:
+
+"Monika Industries: Aapka delivery confirmation OTP {OTP} hai. Kripya OTP tabhi share karein jab aapko order ka maal physically mil gaya ho aur quantity check kar li ho. OTP share karne se aap delivery receipt ki pushti karte hain. Agar maal kam, damaged ya galat mila hai to OTP dene se pehle Delivery Boy ko batayein aur discrepancy record karwayein. Dhanyavaad – Monika Industries."
+
+Suggested English message:
+
+"Monika Industries: Your delivery confirmation OTP is {OTP}. Share this OTP only after physically receiving and checking the delivered goods. Sharing this OTP confirms receipt of the recorded delivery quantity. If any item is missing, damaged or incorrect, report it before confirmation so the discrepancy can be recorded. Thank you."
+
+SMS must use an approved provider and applicable Indian DLT-compliant templates.
+
+## C. OTP Security
+
+- OTP expires after 5 minutes.
+- Limit incorrect attempts.
+- Add resend cooldown.
+- OTP must be linked to the specific order and delivery attempt.
+- Login OTP and delivery OTP must be separate.
+- OTP must not be reusable.
+- Store OTP securely and do not expose it in frontend logs.
+- Record verification time and delivery employee ID.
+
+## D. Delivery Photo and Signature
+
+Add optional delivery evidence:
+
+- Delivered Goods Photo
+- Carton / Package Photo
+- Shop Receiving Photo
+- Receiver Name
+- Receiver Signature
+- Delivered Quantity
+- Shortage Details
+- Damaged Product Details
+- Delivery Remarks
+- GPS Location, if authorized
+
+Allow Admin to configure whether photo, signature or both are mandatory.
+
+## E. Partial / Disputed Delivery
+
+If the Shopkeeper reports missing or damaged items:
+
+- Record delivered quantity.
+- Record missing quantity.
+- Record damaged quantity.
+- Upload photo evidence.
+- Add remarks.
+- Generate a discrepancy record.
+- Notify Biller and Admin.
+
+Do not force full-delivery confirmation for a partial delivery.
+
+Keep delivery acknowledgment as proof of the recorded receipt, not as a blanket waiver of the Shopkeeper's legal rights or valid claims.
+
+---
+
+# 8. CREDIT SHOPKEEPER – CREDIT CONTROL & DOCUMENTATION SYSTEM
+
+Create a complete Credit Management and Recovery Documentation module.
+
+The purpose is to reduce payment disputes and maintain proper records when a Shopkeeper purchases goods on credit.
+
+## A. Credit Shopkeeper Settings
+
+Admin / authorized Biller can configure:
+
+- Credit Enabled / Disabled
+- Credit Limit
+- Credit Days
+- Payment Due Date
+- Credit Terms
+- Authorized Person
+- Shopkeeper Agreement Status
+- Credit Approval Date
+- Credit Review Date
+
+## B. Credit Agreement and Acknowledgment
+
+Before allowing credit orders, provide a facility to generate and record a written Credit Terms Acknowledgment.
+
+Include:
+- Shopkeeper / Firm Name
+- Owner / Authorized Person
+- Address
+- Mobile Number
+- GSTIN, if applicable
+- Credit Limit
+- Credit Period
+- Payment Due Terms
+- Late Payment Terms, if lawfully agreed
+- Dispute Resolution Process
+- Agreement Date
+- Authorized Signatory
+
+Allow:
+- Agreement PDF
+- Digital acknowledgment
+- Signature upload
+- Agreement version history
+- Renewal / Update History
+
+Ensure the terms are reviewed for applicable law before use. Do not treat a simple OTP as a complete legal credit agreement.
+
+## C. Credit Order Records
+
+For each credit order, store:
+- Order Number
+- BUSY Invoice Number
+- Invoice PDF
+- Invoice Date
+- Invoice Amount
+- Due Date
+- Delivery Proof
+- OTP Verification Status
+- Receiver Name
+- Payment History
+- Outstanding Information, if verified from BUSY or an authorized source
+
+## D. Overdue Payment Alerts
+
+Create automatic alerts:
+
+- Due Soon
+- Due Today
+- 1–7 Days Overdue
+- 8–15 Days Overdue
+- 16–30 Days Overdue
+- More Than 30 Days Overdue
+
+Notify Biller and Admin.
+
+Create shopkeeper-wise overdue reports.
+
+## E. Credit Hold
+
+Admin can:
+- Temporarily stop new credit orders.
+- Disable additional credit.
+- Set cash-only orders.
+- Reduce credit limit.
+- Increase credit limit.
+- Record reason for credit hold.
+- Re-enable credit after payment.
+
+The system should not silently delete old outstanding information.
+
+## F. Payment Reminder & Recovery History
+
+Create:
+- Payment Reminder
+- WhatsApp Reminder (if integrated)
+- Email Reminder
+- Call Follow-up Record
+- Written Notice Record
+- Promise-to-Pay Date
+- Payment Commitment
+- Follow-up History
+- Dispute Record
+- Settlement Record
+
+Keep proof of:
+- Invoice
+- Goods delivery
+- Payment reminders
+- Shopkeeper acknowledgments
+- Payment receipts
+- Written communications
+
+## G. Legal Recovery Documentation
+
+Provide an exportable Shopkeeper Credit File containing:
+- Credit Agreement
+- Invoices
+- Delivery Acknowledgments
+- Delivery Photos
+- Payment History
+- Outstanding Statement
+- Reminder History
+- Dispute History
+
+This file can help the business consult a lawyer or pursue lawful recovery if payment is not received.
+
+Do not generate threatening messages, public defamation, unauthorized contact with relatives, or illegal recovery actions.
+
+Credit dues and legal recovery must be based on verified records and applicable law.
+
+IMPORTANT: BUSY remains the official accounting source for actual ledger balances and outstanding amounts. ERP must not show an unverified outstanding as confirmed.
+
+---
+
+# 9. ADMIN – WEBSITE CONTACT US & SHOPKEEPER TERMS AND CONDITIONS MANAGER
+
+Create a separate Admin menu:
+
+Website & Shopkeeper Content Management
+
+## A. Contact Us Manager
+
+Admin should be able to edit website Contact Us information without changing code.
+
+Editable fields:
+- Company Name
+- Address
+- Contact Number
+- WhatsApp Number
+- Email Address
+- Business Hours
+- Google Maps Location / Link
+- Contact Information
+- Website Footer Information
+- Social Media Links
+
+Features:
+- Add
+- Edit
+- Update
+- Preview
+- Publish
+- Unpublish
+- Restore Previous Version
+
+When Admin publishes changes, the website must automatically display the updated information.
+
+Maintain version history showing who changed the information and when.
+
+## B. Shopkeeper Terms & Conditions Manager
+
+Admin should be able to edit the Terms & Conditions visible inside the Shopkeeper ID.
+
+Features:
+- Edit Terms & Conditions
+- Add New Clauses
+- Update Existing Clauses
+- Preview
+- Publish
+- Version History
+- Effective Date
+- Active / Inactive
+
+When new Terms & Conditions are published:
+- Show a notification to Shopkeepers.
+- Display the updated terms.
+- Record acceptance where acknowledgment is required.
+- Store Shopkeeper ID, version number, acceptance date and time.
+- Keep previous accepted versions.
+
+Do not silently replace the historical version already accepted by a Shopkeeper.
+
+Also create:
+- Privacy Policy Manager
+- Return / Damage Policy Manager
+- Delivery Policy Manager
+- Credit Terms Display
+- Shopkeeper Help / Support Content Manager
+
+Admin can control which pages are visible.
+
+---
+
+# 10. ADMIN – FULL CONTROL PANEL FOR EVERY SMALL CHANGE
+
+Admin must have granular control over the entire ERP.
+
+Create:
+
+**System Control Centre**
+
+Admin should be able to manage:
+
+- Every role
+- Every employee
+- Every menu
+- Every submenu
+- Every button
+- Every form field
+- Every approval
+- Every status
+- Every notification
+- Every report
+- Every edit permission
+- Every lock permission
+- Every unlock permission
+- Every assignment
+- Every workflow
+- Every configurable setting
+
+For important features, provide:
+- Enable / Disable
+- Show / Hide
+- Add / Edit / View
+- Lock / Unlock
+- Approve / Reject
+- Assign / Reassign
+- Export / Print
+- Required / Optional
+- Role-wise permission
+- Individual employee permission
+
+Examples:
+- Enable Self Packing for Biller A but disable it for Biller B.
+- Allow Biller A to approve Salesman expenses but not Biller expenses.
+- Allow Salesman A to view stock but not Salesman B.
+- Allow Admin to edit contact details but not other employees.
+- Enable delivery photo requirement.
+- Enable or disable Shopkeeper order editing.
+- Set village assignment and visit frequency.
+
+Every permission change must be recorded.
+
+Important: UI hiding alone is not sufficient. All permissions must also be enforced through backend APIs.
+
+---
+
+# 11. ADMIN – LIVE ACTIVITY MONITORING & COMPLETE HISTORY
+
+Create a Live Activity Monitoring menu.
+
+Admin should be able to see current system activities with automatic updates.
+
+Examples:
+- Salesman logged in.
+- Salesman started a shop visit.
+- Salesman completed a visit.
+- Salesman booked an order.
+- Shopkeeper placed a self-order.
+- Biller created a BUSY invoice reference.
+- Packer started packing.
+- Packer completed packing.
+- Biller used Self Packing.
+- Delivery Boy received assigned orders.
+- Delivery OTP was generated.
+- Delivery OTP was verified.
+- Delivery was completed.
+- Payment was collected.
+- Cash was submitted.
+- Biller verified cash.
+- Employee submitted an expense.
+- Admin approved an expense.
+- Order was modified or locked.
+- Admin changed a permission.
+- Contact Us was updated.
+- Terms & Conditions were published.
+
+## Activity Log Fields
+
+Every important activity should store:
+
+- Activity ID
+- User Name
+- Employee ID
+- Role
+- Action
+- Module
+- Record ID
+- Previous Value
+- New Value
+- Date
+- Time
+- Device / Session Information where appropriate
+- Remarks
+- Approval Reference
+
+## Live Monitoring Filters
+
+Admin can filter by:
+- Employee
+- Role
+- Module
+- Village
+- Shopkeeper
+- Order
+- Expense
+- Date
+- Action Type
+- Status
+
+Add search and export options.
+
+Do not expose sensitive OTP values, passwords or confidential credentials in activity logs.
+
+Activity history should be append-only for ordinary users. Corrections should create new entries instead of silently rewriting old history.
+
+---
+
+# 12. ADMIN – MASTER REPORTS
+
+Create a combined operational report centre.
+
+Reports:
+1. Salesman-wise Daily Order Report
+2. Salesman-wise Pending Order Report
+3. Village-wise Visit Report
+4. Shop-wise Visit Report
+5. Unvisited Shop Report
+6. Shopkeeper Self Order Report
+7. Biller-wise Billing Report
+8. Packer-wise Packing Report
+9. Packing Pending Report
+10. Delivery Boy-wise Delivery Report
+11. Delivery OTP Verification Report
+12. Delivery Discrepancy Report
+13. Salesman-wise Collection Report
+14. Daily Cash Closing Report
+15. Employee Expense Report
+16. Expense Approval Report
+17. Credit Shopkeeper Report
+18. Overdue Payment Reminder Report
+19. Employee Activity Report
+20. Permission Change History
+
+All reports must support:
+- From Date
+- To Date
+- Employee
+- Village
+- Shopkeeper
+- Status
+- Module
+- Search
+- Excel Export
+- PDF Export
+- Print
+
+---
+
+# 13. IMPORTANT SYSTEM RULES
+
+1. Every order must have an accurate order source: Shopkeeper, Salesman or Biller.
+2. Every order must show current billing, packing and delivery status.
+3. Packer details must appear when packing is completed.
+4. Self Packing must appear only when packing is not completed and permission is enabled.
+5. Salesman must see today's assigned shops and live visit progress.
+6. Admin must control village assignment.
+7. Shopkeeper and Salesman editing must lock when billing or packing starts.
+8. Admin can override a lock only with a reason and audit history.
+9. Biller must see Salesman-wise pending orders and Shopkeeper self-orders separately.
+10. Biller must be able to close and verify each Salesman's daily collection separately.
+11. Delivery OTP must be verified by the backend; sending OTP alone cannot complete delivery.
+12. Delivery photos and signatures must be stored against the correct delivery record.
+13. Credit records must maintain proper documentary evidence.
+14. Admin must be able to manage Contact Us and Shopkeeper Terms & Conditions.
+15. Every important activity must be recorded and available in historical filters.
+16. Every role must only access authorized records.
+17. BUSY remains the official accounting and GST billing software.
+18. No historical record should disappear when a user, shop, village or employee is deactivated.
+
+# 14. FINAL IMPLEMENTATION AND TESTING
+
+First inspect the current project and identify the existing modules that need correction.
+
+Then implement these changes in the correct order:
+
+1. Database and backend workflow.
+2. Role-based permissions.
+3. Biller packing detection and Self Packing logic.
+4. Salesman village and daily visit management.
+5. Order edit locking.
+6. Admin order monitoring.
+7. Salesman-wise collection closing.
+8. Delivery OTP and proof.
+9. Credit documentation and overdue follow-ups.
+10. Contact Us and Terms & Conditions manager.
+11. Admin live activity and audit system.
+12. Reports and testing.
+
+Test all workflows with separate test accounts for Shopkeeper, Salesman, Packer, Biller, Delivery Boy, Admin and Super Admin.
+
+Do not mark a feature complete just because its menu is visible. Verify the actual database changes, backend permission checks, notifications, status transitions and history.
+
+The final system must be a fully connected, reliable ERP for Monika Industries, not a collection of disconnected screens.

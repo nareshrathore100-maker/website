@@ -1,0 +1,962 @@
+# MONIKA INDUSTRIES ERP – COMPLETE SALESMAN FIELD OPERATIONS, COLLECTION, CHEQUE, SHOP MANAGEMENT, VISIT HISTORY AND DAILY REPORTING UPGRADE
+
+Upgrade my existing Monika Industries ERP. This is an addition to the existing working project.
+
+CRITICAL INSTRUCTIONS:
+- Do not rebuild the ERP from scratch.
+- Do not remove or break any existing feature, module, role, permission, database, order, payment, product or report.
+- Preserve all existing Shopkeeper, Salesman, Biller, Admin, Delivery Boy and Super Admin workflows.
+- Implement real backend functionality, database persistence, audit logs and role-based permissions.
+- All reports must be available in both PDF and Excel.
+- Every transaction must have a unique reference number.
+- Test the complete workflows end-to-end before marking them complete.
+
+# 1. SALESMAN – SHOP PAYMENT COLLECTION
+
+When a Salesman visits a Shopkeeper and collects payment, provide three payment types:
+
+A. CASH
+B. ONLINE / UPI
+C. CHEQUE
+
+The Salesman must select the correct Shopkeeper first. Automatically fetch and display the Shopkeeper's current outstanding, but do not allow the Salesman to edit it.
+
+## A. CASH COLLECTION
+
+Fields:
+- Shopkeeper Name – automatically selected.
+- Current Outstanding – read-only.
+- Cash Amount – mandatory.
+- Handwritten Receipt Number – optional.
+- Receipt Photo – optional.
+- Remarks – optional.
+- Collection Date and Time – automatic.
+- Salesman Name – automatic.
+- Shop Location – capture GPS only with appropriate permission and consent, if available.
+
+Important Receipt Number Rules:
+
+There must be two separate receipt references:
+
+1. System Generated Receipt Number – automatically generated for every collection entry.
+2. Handwritten Receipt Book Number – optional, entered by Salesman only if a physical receipt was issued.
+
+If a handwritten receipt number is entered:
+- Save it separately.
+- Show it in the collection record.
+- Check duplicate handwritten receipt numbers for the same employee/receipt book where applicable.
+- Allow receipt photo upload optionally.
+
+If no handwritten receipt is provided:
+- The system-generated receipt number must still be created automatically.
+- Never leave a collection without a unique system reference.
+
+After saving:
+- Cash collection should appear in Salesman's Collection History.
+- Status should be "Cash Collected – Pending Office Verification".
+- Do not reduce Shopkeeper Outstanding yet.
+- Do not show it as an approved payment in Shopkeeper Payment History yet.
+
+The collected cash must appear in Salesman's Daily Closing and Cash Handover Report.
+
+When Salesman deposits cash with Biller:
+1. Salesman submits the amount.
+2. Biller physically counts cash.
+3. Biller enters actual received amount.
+4. Biller verifies and approves the cash handover.
+5. The individual cash collection entries included in that verified handover become eligible for Shopkeeper payment adjustment.
+6. Update the Shopkeeper's Payment History with the verified collection.
+7. Reduce the Shopkeeper's Outstanding by the verified amount.
+8. Generate the final payment receipt and maintain the system receipt number and optional handwritten receipt number.
+
+If Biller finds a difference:
+- Do not automatically approve the entire submitted amount.
+- Require a detailed reconciliation.
+- Allow Biller to approve only properly reconciled collections.
+- Keep remaining amounts pending.
+- Notify Admin about differences.
+
+Do not create duplicate customer collections during handover. Handover is an internal transfer, not a second payment.
+
+## B. ONLINE / UPI COLLECTION BY SALESMAN
+
+When Salesman visits a shop and customer wants to pay online:
+
+- Salesman selects the Shopkeeper.
+- Current Outstanding appears.
+- Salesman enters the collection amount.
+- Generate a unique Dynamic UPI QR through the approved PhonePe Payment Gateway integration.
+- Show the QR on Salesman's mobile screen.
+- Customer scans QR and completes payment.
+- Salesman can see payment status.
+
+After successful server-side verification:
+- Automatically save the transaction.
+- Save actual gateway transaction ID and reference/UTR when provided by PhonePe.
+- Save Shopkeeper ID, Salesman ID, amount, date and time.
+- Show the transaction in Salesman's Payment History.
+- Show it in Shopkeeper's Payment History.
+- Update Shopkeeper Outstanding automatically according to the existing verified gateway payment rules.
+- Do not ask Salesman or Shopkeeper to manually enter UTR.
+- Generate a final receipt after successful verification.
+
+If payment is pending:
+- Show Payment Processing.
+- Automatically refresh payment status.
+- Do not record it as successful until server-side verification.
+- Do not create duplicate payments.
+
+If payment fails:
+- Do not reduce Outstanding.
+- Allow a new transaction.
+
+IMPORTANT:
+Only use real PhonePe Dynamic QR API and actual server-side payment verification. Never use a static QR or simulated success.
+
+## C. CHEQUE COLLECTION BY SALESMAN
+
+Add Cheque as a payment option.
+
+Mandatory fields:
+- Shopkeeper Name
+- Cheque Amount
+- Cheque Number
+- Bank Name
+- Cheque Date
+- Cheque Photo (front side mandatory; back side optional)
+- Remarks (optional)
+- Collection Date and Time
+- Salesman Name
+
+After saving:
+- Generate a unique system collection reference.
+- Show the cheque in Salesman's Collection History.
+- Show status "Cheque Received – Pending Biller Verification".
+- Add it to Salesman's Daily Report.
+- Do not reduce Shopkeeper Outstanding.
+
+Biller must have a dedicated Cheque Management section.
+
+Cheque workflow:
+
+1. Cheque received by Salesman.
+2. Cheque handed over to Biller.
+3. Biller acknowledges physical cheque receipt.
+4. Status changes to "Received by Biller – Pending Clearance".
+5. Biller records deposit date and bank details if applicable.
+6. Biller verifies final clearance status.
+
+If cheque clears:
+- Biller selects "Cheque Cleared".
+- Records clearance date and bank reference where available.
+- Confirms approval.
+- Only then reduce Shopkeeper Outstanding.
+- Add verified amount to Shopkeeper Payment History.
+- Generate final receipt.
+- Update Salesman collection and daily reports.
+
+If cheque is bounced, stopped or rejected:
+- Biller selects the appropriate status:
+  - Bounced
+  - Stop Payment
+  - Rejected
+  - Returned
+- Enter reason and date.
+- Upload bank return memo/photo where available.
+- Keep the original payment amount unadjusted against Outstanding.
+- If the payment had already been provisionally adjusted due to an exceptional workflow, reverse it with an auditable adjustment.
+- Notify Admin and relevant Salesman.
+- Show the status in Shopkeeper's Payment History as a failed/returned cheque, not as a successful payment.
+
+## 2. DELIVERY BOY – PAYMENT COLLECTION
+
+Implement the same three payment collection options for Delivery Boy:
+
+- Cash
+- Online / UPI
+- Cheque
+
+Use the same receipt numbering, collection references, QR generation, server verification, cheque workflow and audit history.
+
+Cash:
+- Pending until Biller verifies physical handover.
+
+Online:
+- Automatically verified through PhonePe Gateway.
+- Save and show verified transactions in Shopkeeper Payment History according to gateway rules.
+
+Cheque:
+- Pending until Biller receives the cheque and confirms clearance.
+
+Delivery Boy must see:
+- Today's collections
+- Cash collected
+- Online collected
+- Cheque collected
+- Pending handover
+- Verified handover
+- Payment history
+- Daily closing report
+
+Delivery Boy must not access unauthorized product cost, purchase rate or profit data.
+
+# 3. BILLER – COLLECTION VERIFICATION CENTRE
+
+Create a dedicated Biller menu named "Collection & Payment Verification".
+
+Separate sections:
+
+- Salesman Cash Collections
+- Delivery Boy Cash Collections
+- Salesman Cash Handovers
+- Delivery Boy Cash Handovers
+- Online Payment History
+- Cheque Received
+- Cheque Pending Clearance
+- Cheque Cleared
+- Cheque Bounced / Rejected / Stopped
+- Pending Shopkeeper Payment Adjustments
+
+For every cash handover:
+- Show employee name.
+- Show all collection references included.
+- Show Shopkeeper names.
+- Show system receipt numbers.
+- Show optional handwritten receipt numbers.
+- Show total cash declared.
+- Enter actual physical cash received.
+- Verify or report difference.
+- Require reason for any discrepancy.
+
+After verification, update only the eligible individual Shopkeeper cash collection records.
+
+Prevent double counting and double adjustment.
+
+Maintain a permanent audit log.
+
+# 4. BILLER – SHOPKEEPER ACCOUNT ADJUSTMENT
+
+Add a new option in Biller Dashboard:
+
+"Shopkeeper Account Adjustment"
+
+Authorized Biller can select any Shopkeeper and:
+
+A. Add Amount
+B. Less Amount
+
+Fields:
+- Shopkeeper Name / Shop ID
+- Adjustment Type: Add / Less
+- Amount
+- Reason – mandatory
+- Remarks
+- Supporting document/photo – optional
+- Adjustment Date and Time
+- Entered By
+- Approved By
+- Approval Status
+
+Reasons may include:
+- Special Discount
+- Scheme Adjustment
+- Cheque Bounce Charges
+- Damaged Goods Adjustment
+- Previous Balance Correction
+- Outstanding Correction
+- Other Approved Adjustment
+
+Rules:
+- Every adjustment must be saved as a separate immutable ledger entry.
+- Never silently overwrite the original outstanding balance.
+- Show previous balance, adjustment amount and new balance.
+- Record who made the adjustment and why.
+- For high-value or sensitive adjustments, require Admin approval according to configurable limits.
+- Notify Shopkeeper when an adjustment changes their account balance.
+- Show a clear adjustment entry in Shopkeeper's account history.
+
+Cheque bounce charges:
+- Biller may add a cheque bounce charge with a reason and supporting bank return proof.
+- Admin-configured maximum charge limits may apply.
+- The charge must appear separately from the original cheque amount.
+- Do not apply a charge automatically without an authorized Biller action.
+
+# 5. SALESMAN – SHOP MODIFICATION
+
+Add a new menu in Salesman Dashboard:
+
+"Shop Management / Modify Shop"
+
+Salesman must be able to search and select an existing Shopkeeper and submit changes.
+
+Fields:
+- Shop Name
+- Owner Name
+- Contact Number
+- Alternate Contact Number
+- Full Shop Address
+- PIN Code
+- Village
+- Shop GPS Coordinates
+- Shop Location
+- Shop Photo
+- Shop Documents / Supporting Photos
+- Remarks
+
+GPS:
+- Provide a button "Capture Current Shop Location".
+- Request device location permission.
+- Capture latitude and longitude only after the Salesman visits the shop and confirms the location.
+- Save location accuracy, timestamp and employee ID where available.
+- Provide a map preview.
+- Allow Admin/Biller to review and approve the location.
+- Do not silently replace previously approved GPS coordinates.
+
+Shop Photos:
+- Allow camera capture or gallery upload.
+- Allow multiple photos.
+- Store upload date, uploaded by and photo category.
+- Show photo history.
+
+Documents:
+- Allow uploading relevant shop documents and supporting images.
+- Use secure file storage.
+- Apply role-based access to sensitive KYC documents.
+- Do not expose Aadhaar/PAN or sensitive documents to unauthorized employees.
+
+Mobile Number / Address:
+- Salesman can submit updated mobile number and address.
+- OTP verification should be used for a new phone number where supported.
+- Changes should enter "Pending Approval".
+- Existing approved shop details must remain active until Biller/Admin approves the changes.
+- Maintain old and new values in modification history.
+
+Salesman must not directly change:
+- Shopkeeper login ID
+- Password
+- Outstanding balance
+- Financial records
+- Approved KYC status
+- Admin-controlled permissions
+
+# 6. SHOP COMPLAINT MANAGEMENT
+
+When Salesman visits a Shopkeeper, provide "Create Shop Complaint".
+
+Complaint fields:
+- Shopkeeper Name
+- Complaint Category
+- Complaint Description
+- Complaint Photo (optional)
+- Date and Time
+- Created By
+- Priority
+- Reminder Date and Time
+- Assigned To
+- Resolution Notes
+- Resolution Photo (optional)
+
+Complaint categories may include:
+- Product Quality
+- Damaged Goods
+- Short Supply
+- Delivery Delay
+- Payment Issue
+- Scheme Issue
+- Sales Service
+- Other
+
+Workflow:
+1. Salesman creates complaint.
+2. Complaint is saved against the Shopkeeper.
+3. Shopkeeper can see the complaint in their own ID.
+4. Show who created it, including employee name and role.
+5. Show complaint creation date and time.
+6. Admin/Biller assigns responsible employee.
+7. Assigned employee updates status.
+8. Shopkeeper and Salesman can see progress.
+9. On resolution, add resolution remarks and optional photo.
+10. Keep complete history.
+
+Complaint statuses:
+- New
+- Assigned
+- In Progress
+- Waiting for Customer
+- Resolved
+- Closed
+- Reopened
+
+Allow Salesman to set a reminder for follow-up.
+
+Send notifications when:
+- Complaint is created.
+- Complaint is assigned.
+- Status changes.
+- Reminder becomes due.
+- Complaint is resolved.
+
+# 7. MULTIPLE PRODUCT RETURNS
+
+Upgrade the existing Return Entry module.
+
+Allow more than one item in a single return transaction.
+
+Provide:
+- Add Item
+- Remove Item
+- Product Search
+- Return Quantity
+- Return Reason
+- Item Condition
+- Photo Upload
+- Remarks
+
+Return reasons:
+- Damaged
+- Expired
+- Wrong Product
+- Excess Supply
+- Quality Complaint
+- Other
+
+Allow different reasons and quantities for different items in the same return.
+
+Show:
+- Total Return Items
+- Total Return Quantity
+- Return Reference Number
+- Shopkeeper Name
+- Created By
+- Date and Time
+- Approval Status
+
+Do not automatically credit the Shopkeeper account until the authorized Biller/Admin approves the return.
+
+Update stock only according to the approved item condition and existing stock-return rules.
+
+# 8. SALESMAN – AUTOMATIC VISIT HISTORY
+
+Create a comprehensive Visit History.
+
+When Salesman visits a shop, start a visit record.
+
+A visit record should capture:
+- Shopkeeper Name
+- Salesman Name
+- Visit Date
+- Visit Start Time
+- Visit End Time
+- GPS location if permitted
+- Visit Outcome
+- Remarks
+
+IMPORTANT AUTOMATIC EVENT RULES:
+
+A. ORDER RECEIVED:
+When Salesman creates and successfully saves an order for the selected Shopkeeper:
+- Automatically add "Order Received" event to Visit History.
+- Do not ask Salesman to manually select Order Received again.
+- Save order ID, order time and Salesman name.
+
+B. PAYMENT RECEIVED:
+When Salesman saves a payment collection:
+- Automatically add a Payment Received event to Visit History.
+- Save amount, payment mode and transaction/receipt reference.
+- Do not ask Salesman to manually enter the same event again.
+
+C. ORDER + PAYMENT:
+If both occur during the same visit:
+- Show both events in the same visit record.
+- Avoid duplicate entries.
+
+D. NO ORDER:
+If no order is received, ask for a Visit Outcome / No Order Reason before closing the visit.
+
+Visit History should display a short summary by default:
+
+Example:
+- 10:30 AM – Order Received
+- 10:45 AM – Cash Payment ₹2,000
+- 11:10 AM – Complaint Created
+
+Only show detailed item lists or payment breakdown when the user clicks "View Details".
+
+Order details:
+- Show products and quantities.
+- Show order reference.
+- Show who created the order.
+- Show time.
+- Show current status.
+
+Payment details:
+- Show amount.
+- Payment mode.
+- Receipt number.
+- Verification status.
+- Date and time.
+
+Keep a permanent history. Do not delete previous visit events when a shop is edited.
+
+# 9. SALESMAN – ORDER HISTORY AND TRACKING
+
+Add a clear "Order History" menu.
+
+For every order show:
+- Order ID
+- Shopkeeper Name
+- Order Date and Time
+- Created By
+- Order Type: Salesman Order / Shopkeeper Self Order
+- Normal or Emergency
+- Current Status
+- Delivery Status
+
+Order statuses:
+- Order Received
+- Pending Approval
+- Approved
+- Packing Started
+- Packing Completed
+- Billed
+- Out for Delivery
+- Delivered
+- Cancelled
+- On Hold
+
+Provide "View Item Details" button to display the complete product list and quantities.
+
+Show the order creator:
+- Salesman name, if Salesman created it.
+- Shopkeeper Self Order, if the Shopkeeper created it.
+
+Allow Salesman to see the orders they are authorized to view, including tracking status.
+
+Do not expose unauthorized financial or purchase cost information.
+
+# 10. SALESMAN – ALL SHOPS OPTION
+
+In Salesman Dashboard, add a separate "All Shops" menu.
+
+This menu should show all approved Shopkeepers, even if they are not assigned to the Salesman's current Beat or Village.
+
+Salesman can:
+- Search by Shop Name.
+- Search by Owner Name.
+- Search by Mobile Number.
+- Search by Village.
+- Open Shop Profile.
+- Visit the shop.
+- Create orders.
+- Collect payments according to permission.
+- Create complaints.
+
+However:
+- Admin must have a global setting to enable or disable the All Shops option.
+- Admin can hide it for all Salesmen or selected Salesmen.
+- Admin can restrict outside-beat order creation if required.
+- Keep existing assigned-village and beat workflows intact.
+- Tag orders created outside assigned beat as "Outside Beat / Direct Call Order".
+
+If Admin disables All Shops, Salesman should only see authorized assigned shops.
+
+# 11. SALESMAN – NORMAL AND EMERGENCY ORDERS
+
+When Salesman creates an order, add an Order Priority selection:
+
+- Normal Order
+- Emergency Order
+
+Emergency order must be clearly highlighted in:
+- Biller Dashboard
+- Packer Dashboard
+- Delivery Assignment
+- Admin Dashboard
+- Order History
+
+Save who marked it Emergency, date and time.
+
+Provide filters:
+- All
+- Normal
+- Emergency
+
+Admin/Biller should be able to see emergency orders separately.
+
+# 12. DIFFERENT ORDER LIMITS FOR SALESMAN AND SHOPKEEPER
+
+SALESMAN:
+- Salesman can create an order of any permitted value.
+- Do not impose a minimum order value.
+- Do not impose a maximum order value.
+- Preserve existing authorization and order approval workflows.
+
+SHOPKEEPER SELF ORDER:
+- Admin/Biller must configure minimum order value for each Shopkeeper.
+- Add "Minimum Self Order Value" field in Shopkeeper Profile.
+- Admin/Biller can set, edit or disable this value.
+- Shopkeeper cannot self-order until a valid minimum order value is configured.
+- If not configured, show a clear message and disable order submission.
+- If cart total is below the minimum, show the remaining amount needed.
+- Allow submission when cart reaches the configured minimum.
+- Do not apply this minimum restriction to Salesman-created orders.
+- Preserve any other existing Admin-controlled order rules.
+
+# 13. SALESMAN – VISIT OUTCOME / NO ORDER REASONS
+
+Sometimes Salesman visits a shop but cannot get an order.
+
+Provide a structured outcome selection.
+
+Reasons:
+- Shop Closed
+- Shopkeeper Not Available
+- Customer Already Has Sufficient Stock
+- Customer Not Interested
+- Customer Will Order Later
+- Call Me Later
+- Call Today at a Specific Time
+- Payment / Outstanding Issue
+- Product Not Available
+- Other
+
+If "Other" is selected, require a short description.
+
+If "Call Me Later" or "Call Today at a Specific Time" is selected:
+- Require follow-up date and time.
+- Save reminder.
+- Show it in Salesman's Pending Follow-ups.
+- Show it in Daily Closing as Pending Follow-up.
+- Notify Salesman at the reminder time where notification permissions are available.
+
+No Order visit must remain in Visit History with the selected reason.
+
+# 14. SALESMAN – UNVISITED SHOPS
+
+At the end of the day, generate an Unvisited Shops list.
+
+Compare assigned/required shops with actual visit history.
+
+For each unvisited shop, Salesman must select a reason:
+- Route Not Completed
+- Time Shortage
+- Shop Too Far
+- Shop Closed / Not Reachable
+- Emergency Work
+- Customer Asked to Visit Later
+- Other
+
+Require remarks for Other.
+
+Show:
+- Shop Name
+- Village
+- Assigned Beat
+- Reason Not Visited
+- Remarks
+
+Do not falsely mark a shop visited if no visit record exists.
+
+# 15. SALESMAN DAILY CLOSING REPORT
+
+Create a mandatory Daily Closing workflow.
+
+At the end of the working day, Salesman must review all work and submit a Daily Report.
+
+Report Header:
+- Business Name: Monika Industries
+- Salesman Name
+- Report Date
+- Beat Name
+- Village Names
+- Opening Time
+- Closing Time
+- Report Number
+
+A. VISIT SUMMARY:
+- Total Shops Assigned
+- Total Shops Visited
+- Total Shops Not Visited
+- Total Orders Received
+- Total No-Order Visits
+- Total Complaints Created
+- Total Follow-ups Pending
+
+B. SHOP-WISE VISIT DETAILS:
+For each shop:
+- Shop Name
+- Village
+- Visit Time
+- Order Received: Yes / No
+- If Yes: Order ID and Normal/Emergency
+- If No: Reason
+- Payment Collected: Yes / No
+- Payment Amount
+- Payment Mode
+- Collection Reference
+- Complaint Created, if any
+
+C. COLLECTION SUMMARY:
+- Total Cash Collected
+- Total Online Verified Collection
+- Online Pending / Failed Payments
+- Total Cheque Received
+- Cheques Pending Clearance
+- Cash Handed Over to Biller
+- Cash Pending in Hand
+- Verified / Pending Handover
+
+D. EXPENSE SUMMARY:
+- Expense Category
+- Amount
+- Payment Mode
+- Remarks
+- Bill / Photo
+- Approval Status
+
+E. UNVISITED SHOPS:
+- Shop Name
+- Village
+- Reason
+- Remarks
+
+F. FOLLOW-UP LIST:
+- Shop Name
+- Reminder Reason
+- Follow-up Date
+- Follow-up Time
+- Status
+
+G. CASH CLOSING:
+Opening Cash
++ Cash Collected
++ Other Cash Received
+- Approved Cash Expenses
+- Cash Handed Over to Office
+= Expected Closing Cash in Hand.
+
+Online and cheque collections must be displayed separately.
+
+# 16. BILLER – SALESMAN REPORT REVIEW AND CASH ACKNOWLEDGEMENT
+
+When Salesman submits the Daily Closing Report:
+
+- Automatically show it in Biller Dashboard.
+- Display Salesman Name, Date, Beat and Village.
+- Show complete visit details.
+- Show order count.
+- Show cash, online and cheque collections.
+- Show expense details.
+- Show pending follow-ups.
+- Show unvisited shops and reasons.
+
+Biller can:
+- Open report.
+- Review collection details.
+- Review expenses.
+- Receive physical cash.
+- Enter actual cash received.
+- Confirm receipt.
+- Add remarks.
+- Flag a discrepancy.
+- Approve or send back for correction.
+
+Cash acknowledgement must record:
+- Amount declared by Salesman.
+- Actual amount received by Biller.
+- Biller Name.
+- Date.
+- Exact Time.
+- Handover Reference.
+- Verification Status.
+
+After Biller verifies:
+- Update employee cash handover.
+- Update Biller Day Book.
+- Make eligible cash collection entries available for Shopkeeper outstanding adjustment.
+- Preserve complete audit history.
+
+Admin can view, approve, reopen or correct reports with mandatory reason and audit history.
+
+# 17. DAILY REPORT HISTORY – PDF AND EXCEL
+
+Maintain a permanent history for every Salesman.
+
+Report History filters:
+- Employee Name
+- Date
+- Beat
+- Village
+- Report Number
+- Submission Status
+- Verification Status
+
+Every report must support:
+- View on Screen
+- Download PDF
+- Download Excel (.xlsx)
+- A4 Print
+
+Reports must include all details from the submitted daily closing.
+
+Keep the original approved report version permanently.
+
+If reopened:
+- Preserve previous version.
+- Create a revised version.
+- Record who reopened it.
+- Record reason and timestamp.
+- Maintain version history.
+
+Do not allow unauthorized deletion of reports.
+
+# 18. DELIVERY BOY DAILY REPORT – SAME AUDIT AND HISTORY STANDARD
+
+Ensure Delivery Boy's existing Daily Closing workflow follows the same high-quality reporting standard.
+
+Include:
+- Assigned shops and deliveries.
+- Delivered and failed deliveries.
+- Shop-wise visit time.
+- Cash, online and cheque collection.
+- System receipt number.
+- Optional handwritten receipt number.
+- Cheque number and bank information.
+- Delivery expenses.
+- Cash handover to Biller.
+- Biller acknowledgement with name, date and time.
+- Expected closing cash.
+- Unvisited or failed delivery reasons.
+- Daily PDF and Excel reports.
+- Permanent history.
+
+Delivery Boy must not be able to alter verified collection entries or Shopkeeper balances.
+
+# 19. ADMIN DASHBOARD – COMPLETE FIELD ACTIVITY MONITORING
+
+Admin should be able to view:
+
+- Salesman live/last known location when the employee has granted location permission.
+- Delivery Boy live/last known location when permitted.
+- Assigned Beat and Village.
+- Visited shops.
+- Unvisited shops.
+- Orders received.
+- Emergency orders.
+- Cash collections.
+- Online collections.
+- Cheques received.
+- Pending cash handovers.
+- Daily report submission status.
+- Complaints.
+- Follow-up reminders.
+- Shop modifications pending approval.
+- Cash differences.
+- Expense approvals.
+
+Location tracking must respect employee consent, role permissions, working hours and applicable device permission. Show location freshness and last update time. Do not claim live location when the device has not sent a recent update.
+
+Admin must be able to:
+- Enable/disable All Shops access.
+- Enable/disable shop modification permissions.
+- Control GPS capture permissions.
+- Control complaint permissions.
+- Control collection permissions.
+- Set minimum self-order value for each Shopkeeper.
+- Control emergency order permissions.
+- Control daily report submission rules.
+- Approve Shopkeeper profile modifications.
+- Review and approve account adjustments.
+
+# 20. NOTIFICATIONS
+
+Add in-app notifications for:
+
+- Cash collection saved.
+- Cash handover pending.
+- Cash handover verified.
+- Online payment verified.
+- Cheque received.
+- Cheque cleared.
+- Cheque bounced or rejected.
+- Outstanding adjustment.
+- Shop modification submitted/approved/rejected.
+- Complaint created/assigned/resolved.
+- Follow-up reminder due.
+- Emergency order received.
+- Daily closing pending.
+- Daily report submitted.
+- Biller verification completed.
+- Cash difference found.
+
+Shopkeeper should see only relevant information related to their own shop and payments.
+
+# 21. DATABASE AND ACCOUNTING SAFETY
+
+Use separate records for:
+- Customer Collections
+- System Receipt Numbers
+- Handwritten Receipt Numbers
+- Gateway Transactions
+- Cash Handover
+- Cheque Collections
+- Cheque Clearance
+- Shopkeeper Account Adjustments
+- Complaints
+- Shop Modifications
+- Visit History
+- Follow-up Reminders
+- Daily Closing Reports
+- Report Versions
+
+Never use one transaction record for multiple different payment types.
+
+Prevent:
+- Duplicate collections.
+- Duplicate cash handover.
+- Duplicate cheque adjustment.
+- Duplicate online payment credit.
+- Unauthorized outstanding changes.
+- Unverified cash adjustment.
+- Unverified cheque adjustment.
+
+BUSY remains the official accounting and GST billing system. Do not create duplicate GST purchase/sales accounting entries in this operational ERP.
+
+# 22. END-TO-END TESTING
+
+Test the complete workflows with realistic test data:
+
+1. Salesman visits a Shopkeeper and saves a cash collection without handwritten receipt number.
+2. Verify automatic system receipt generation.
+3. Salesman saves another cash collection with handwritten receipt number and optional photo.
+4. Verify that Shopkeeper Outstanding does not reduce before Biller handover approval.
+5. Biller verifies actual physical cash.
+6. Verify only approved cash collections adjust Shopkeeper Outstanding.
+7. Salesman collects an online payment through Dynamic QR.
+8. Verify server-side payment success and automatic Shopkeeper Payment History update.
+9. Salesman collects a cheque and submits it to Biller.
+10. Verify Outstanding remains unchanged until cheque clearance.
+11. Biller marks cheque cleared and confirms adjustment.
+12. Biller marks another cheque bounced and applies an authorized bounce charge.
+13. Verify account adjustment history.
+14. Salesman modifies a shop and uploads new location, photos and documents.
+15. Verify Biller/Admin approval workflow.
+16. Salesman creates a complaint and Shopkeeper sees it.
+17. Verify complaint resolution and reminders.
+18. Salesman saves a multi-item return.
+19. Verify automatic Order Received and Payment Received visit events without duplicate manual entries.
+20. Verify short visit history and expandable detailed order/payment records.
+21. Verify All Shops visibility controlled by Admin.
+22. Verify Emergency and Normal order filters.
+23. Verify Shopkeeper self-order minimum restriction.
+24. Verify Salesman orders have no minimum or maximum value restriction imposed by this new rule.
+25. Verify no-order reasons and call-back reminders.
+26. Verify unvisited shop reasons.
+27. Submit Salesman Daily Closing Report.
+28. Verify Biller can review all details and acknowledge cash with name, date and exact time.
+29. Download and inspect PDF and Excel reports.
+30. Verify old report history and revised report versions.
+31. Repeat the relevant collection, handover and report workflows for Delivery Boy.
+
+FINAL REQUIREMENT:
+All features must work with real database persistence, proper backend authorization and accurate transaction calculations. Do not show dummy success messages or placeholder reports. Preserve the existing Monika Industries ERP and all previously implemented requirements.

@@ -1,0 +1,1460 @@
+#SHOPKEEPER PORTAL
+
+Shopkeeper के लिए Admin ERP से अलग एक Professional Retailer Portal बनाएं।
+
+Shopkeeper अपनी Login ID और Password से Login करेगा।
+
+Login करने के बाद सबसे पहले Dashboard खुलेगा।
+
+## 2.1 Shopkeeper Dashboard
+
+Dashboard में निम्न जानकारी दिखाई दे:
+
+- Welcome Message
+- Shop Name
+- Owner Name
+- Retailer ID
+- Shop Photo
+- Village / District
+- Assigned Salesman
+- Credit Limit
+- Total Outstanding
+- Available Credit
+- Pending Orders
+- Approved Orders
+- Out for Delivery
+- Delivered Orders
+- Pending Payment
+- Recent Payments
+
+Quick Action Cards:
+
+1. Place New Order
+2. My Orders
+3. Track Delivery
+4. My Invoices
+5. Pay Now
+6. Payment History
+7. My Profile
+8. Complaints & Support
+9. New Schemes
+10. Contact Us
+
+Dashboard पर सभी जानकारी Live Update होनी चाहिए।
+
+## 2.2 Shopkeeper Product Catalog
+
+Shopkeeper को एक Modern Product Ordering Page मिले।
+
+हर Product के साथ:
+
+- Product Image
+- Product Name
+- Company Name
+- Brand
+- Product Description
+- Packing Details
+- 1 Carton = कितने Pieces
+- Unit Information
+- Quantity Selection
+
+Shopkeeper के लिए Carton और Loose Piece के दो अलग Quantity Input हों।
+
+उदाहरण:
+
+Product: Good Day Butter
+
+Packing: 1 Carton = 100 Pieces
+
+Carton Quantity: 2
+
+Loose Pieces: 15
+
+सिस्टम दोनों Quantities को अलग-अलग Store करे और Total Quantity Calculate करे।
+
+हर Product की Carton Conversion Admin Product Master से नियंत्रित हो।
+
+### Company Wise Product Selection
+
+Products को Company Wise व्यवस्थित करें:
+
+- Britannia
+- Nestlé
+- Cadbury
+- Everest
+- Tops
+- Bambino
+- Perfetti Van Melle
+- Kinder Joy / Ferrero
+- Paper Boat
+- Lotte
+- Monginis
+- Kopiko
+- Veeba
+- Cycle Agarbatti
+- Other Companies
+
+Shopkeeper Company चुनकर उसके Products देख सके।
+
+Search Features:
+
+- Product Search
+- Company Filter
+- Brand Filter
+- Category Filter
+- Recently Ordered
+- Frequently Ordered
+- Favourite Products
+
+### Rate और Stock Visibility – Strict Rule
+
+Shopkeeper को कभी भी ये जानकारी नहीं दिखाई दे:
+
+- Purchase Rate
+- Sale Rate
+- Godown Stock Quantity
+- Available Stock
+- Purchase Cost
+- Profit Margin
+- Distributor Margin
+
+ये जानकारी केवल Admin और अधिकृत Biller को दिखाई दे।
+
+Shopkeeper के Browser, API Response या Source Data में भी Sensitive Rate और Stock जानकारी उपलब्ध न हो।
+
+### Product Availability Control
+
+Admin और Authorized Biller हर Product की Availability बदल सकें:
+
+- Available
+- Temporarily Unavailable
+- Discontinued
+- Hidden from Shopkeeper
+
+यदि माल उपलब्ध नहीं है तो Shopkeeper को Product पर Currently Unavailable दिखाई दे।
+
+Unavailable Product का नया Order स्वीकार न हो।
+
+Admin Product को दोबारा Available कर सके।
+
+किसने Product को Unavailable किया, किस तारीख को किया और Reason क्या था, इसका Record रहे।
+
+पुराने Orders और Invoices पर इसका प्रभाव नहीं पड़ना चाहिए।
+
+## 2.3 Shopping Cart and Order Confirmation
+
+Shopkeeper Cart में:
+
+- Product Image
+- Product Name
+- Carton Quantity
+- Loose Piece Quantity
+- Total Quantity
+- Edit Quantity
+- Remove Product
+
+Order Submit करने से पहले Review Order Page खुले।
+
+उसमें:
+
+- Selected Items
+- Total Cartons
+- Total Pieces
+- Delivery Instructions
+- Order Notes
+
+इसके बाद Confirm Order Button हो।
+
+Order Submit होने के बाद Unique Order ID Generate हो और Order Pending Approval / Packing Workflow में पहुंचे।
+
+Credit Limit से अधिक Order पर Admin Approval या Advance Payment की जरूरत हो सकती है।
+
+---
+
+# PART 3 – SHOPKEEPER PROFILE AND KYC
+
+हर Shopkeeper की अपनी Complete Profile हो।
+
+## 3.1 Profile Information
+
+Shop Information:
+
+- Shop Name
+- Owner / Shopkeeper Name
+- Contact Number
+- WhatsApp Number
+- Alternate Mobile Number
+- Email Address
+- Shop Category
+- Complete Address
+- Village
+- Tehsil
+- District
+- State
+- PIN Code
+- Assigned Beat
+- Assigned Salesman
+- Shop Photo
+- GPS Location
+
+Business Information:
+
+- GST Number
+- PAN Number
+- Business Type
+- GST Registration Type
+- Billing Name
+- Billing Address
+- Delivery Address
+
+KYC Documents:
+
+- Aadhaar Document, जहां आवश्यक और वैध हो
+- PAN Card
+- GST Certificate
+- Shop Photo
+- Other Documents
+
+Aadhaar, PAN और KYC Documents Secure Storage में रखें।
+
+Sensitive Information Mask करके दिखाएं।
+
+सिर्फ अधिकृत Admin और Authorized Staff ही Documents Access कर सकें।
+
+Aadhaar की जानकारी लेने के लिए लागू कानून और सुरक्षा नियमों का पालन करें। जहां संभव हो, वैकल्पिक KYC विकल्प दें।
+
+## 3.2 Profile Edit Approval
+
+Shopkeeper अपनी Profile में Edit Request भेज सके।
+
+Edit Request Fields:
+
+- Old Information
+- New Information
+- Reason for Change
+- Supporting Documents
+
+Approval Workflow:
+
+Shopkeeper Request Submit करेगा।
+
+↓
+
+Request Pending Approval में जाएगी।
+
+↓
+
+Admin / Biller Request Review करेंगे।
+
+↓
+
+Approve या Reject करेंगे।
+
+↓
+
+Approval के बाद ही Profile Update होगी।
+
+Salesman Request को Review और Recommend कर सके, लेकिन अकेले Final Approval नहीं दे सके।
+
+GST, PAN, Mobile Number और Credit Limit जैसे महत्वपूर्ण बदलावों के लिए Admin Final Approval अनिवार्य हो।
+
+हर बदलाव का Audit Record बने।
+
+---
+
+# PART 4 – NEW SHOPKEEPER REGISTRATION
+
+नया Retailer तीन तरीकों से जुड़ सके:
+
+1. Shopkeeper Self Registration
+2. Salesman द्वारा Registration
+3. Admin / Biller द्वारा Registration
+
+Registration Form:
+
+- Shop Name
+- Owner Name
+- Mobile Number
+- WhatsApp Number
+- Address
+- Village
+- Tehsil
+- District
+- State
+- PIN Code
+- GST Number
+- PAN Number
+- Shop Photo
+- KYC Documents
+- Assigned Beat
+- Assigned Salesman
+- Credit Limit Request
+
+### Mandatory Approval
+
+कोई भी नया Shopkeeper बिना Admin या Biller Approval के Active नहीं होना चाहिए।
+
+Salesman Registration करे तब भी Approval अनिवार्य हो।
+
+Self Registration पर भी Approval अनिवार्य हो।
+
+Application Status:
+
+- Pending
+- Under Review
+- More Information Required
+- Approved
+- Rejected
+
+Approval के बाद:
+
+- Unique Retailer ID Generate हो।
+- Login ID Generate हो।
+- Secure Password Setup Process हो।
+- Beat और Salesman Assign हों।
+- Credit Limit Admin निर्धारित करे।
+- Account Active हो।
+- Welcome Notification भेजी जाए।
+
+Duplicate Mobile Number और GST Number की जांच करें।
+
+---
+
+# PART 5 – SHOPKEEPER LOGIN ID AND PASSWORD CONTROL
+
+Login ID और Password Management का अधिकार केवल Admin और Authorized Biller के पास हो।
+
+### Login ID
+
+- Admin / Biller Unique Login ID Generate कर सके।
+- Login ID Duplicate न हो।
+- Shopkeeper अपनी Login ID खुद न बदल सके।
+- Salesman Login ID या Password Create / Reset न कर सके।
+
+### Password
+
+- Admin / Biller Password Reset कर सके।
+- Secure Password Setup Link भेज सके।
+- Temporary Password Generate किया जा सके।
+- First Login पर Password Change अनिवार्य हो।
+- Shopkeeper खुद अपना Password Change कर सके।
+- Forgot Password OTP / Secure Link से काम करे।
+
+पुराना Password किसी को दिखाई न दे।
+
+Password Secure Hash के रूप में Store हो।
+
+### Account Management
+
+Admin / Authorized Biller:
+
+- Create Account
+- Activate Account
+- Block Account
+- Unblock Account
+- Deactivate Account
+- Reset Password
+- Assign Salesman
+- Assign Beat
+- Set Credit Limit
+- View Login History
+
+हर Action का Audit Log बने।
+
+---
+
+# PART 6 – ORDER TRACKING AND HISTORY
+
+Shopkeeper अपने Orders का पूरा Status देख सके।
+
+Order Status Timeline:
+
+1. Order Placed
+2. Pending Approval
+3. Approved
+4. Packing Pending
+5. Packing in Progress
+6. Packing Completed
+7. Invoice Generated
+8. Dispatched for Delivery
+9. Out for Delivery
+10. Delivered
+
+हर Status के साथ Date और Time दिखाई दे।
+
+Shopkeeper देख सके:
+
+- Order ID
+- Order Date
+- Approved Date
+- Expected Dispatch Date
+- Actual Dispatch Date
+- Invoice Number
+- Invoice Date
+- Invoice Amount
+- Delivery Boy Name
+- Delivery Boy Contact
+- Delivery Status
+
+Delivery Boy का Number तभी दिखे जब Order वास्तव में उसके नाम Assign होकर Dispatched हो चुका हो।
+
+Call और WhatsApp Button हों।
+
+Order History में पुराने Orders और उनके Products की पूरी जानकारी दिखाई दे।
+
+Date Filters:
+
+- Today
+- Last 7 Days
+- Last 30 Days
+- Last 3 Months
+- Custom Date Range
+
+Repeat Order Button भी हो।
+
+---
+
+# PART 7 – BUSY ENTERPRISES 21 INVOICE INTEGRATION
+
+Monika Industries में वास्तविक Invoice BUSY Enterprises 21 Software में बनाया जाएगा।
+
+Biller / Admin ERP में निम्न Details दर्ज करेगा:
+
+- BUSY Invoice Number
+- Invoice Date
+- Invoice Amount
+- BUSY Invoice Link
+- Expected Delivery Date
+- Delivery Boy
+
+### PDF Invoice System
+
+Biller / Admin BUSY Link दर्ज करे।
+
+Backend सुरक्षित तरीके से PDF Fetch करने की कोशिश करे।
+
+यदि PDF उपलब्ध हो:
+
+- PDF Secure Storage में Save हो।
+- Shopkeeper को सीधे PDF Viewer दिखाई दे।
+- Download PDF Button हो।
+- Share Invoice Button हो।
+- Invoice Number दिखाई दे।
+- Invoice Date दिखाई दे।
+- Invoice Amount दिखाई दे।
+
+Shopkeeper को BUSY की Raw Link दिखाने की जरूरत नहीं है।
+
+यदि BUSY Link से PDF Fetch न हो सके तो Biller के पास PDF Upload का विकल्प हो।
+
+PDF को सही Order से Link करें।
+
+Duplicate Invoice Number रोकें।
+
+Invoice Correct या Replace होने पर Audit Log बने।
+
+BUSY API / Authorized Export / Secure Server-Side Integration की आवश्यकता हो तो स्पष्ट बताएं। बिना अनुमति BUSY Authentication को Bypass न करें।
+
+---
+
+# PART 8 – PAYMENT AND ACCOUNTS
+
+Shopkeeper Dashboard में Payment Details दिखाई दें:
+
+- Credit Limit
+- Total Outstanding
+- Total Invoiced
+- Total Paid
+- Available Credit
+- Overdue Amount
+- Pending Payment
+
+### Online Payment Gateway
+
+Pay Now Button हो।
+
+Payment Options:
+
+- UPI
+- PhonePe
+- Google Pay
+- Paytm
+- Net Banking
+- Debit Card
+- Credit Card
+
+Razorpay या अन्य उपयुक्त Payment Gateway Integrate किया जा सके।
+
+Payment केवल Verified Server Webhook के बाद Confirm हो।
+
+Duplicate Transactions न बनें।
+
+Partial Payment Support हो।
+
+हर Payment की PDF Receipt बने।
+
+Manual Payment Entry में UTR और Screenshot Upload किया जा सके। Admin Verification के बाद ही उसे Confirm किया जाए।
+
+### Payment History
+
+- Payment Date
+- Amount
+- Mode
+- Transaction ID
+- Receipt Number
+- Related Invoice
+- Verification Status
+
+Date Wise History दिखाई दे।
+
+### Accounts Module
+
+Admin:
+
+- Payment Approval
+- Payment Rejection
+- Receipt Generation
+- Outstanding Management
+- Credit Limit Management
+- Party Ledger
+- Ageing Report
+- Advance Payment
+- Payment Adjustment
+
+Payment Delete करने के बजाय Reversal और Adjustment का सिस्टम हो।
+
+---
+
+# PART 9 – NEW SCHEME AND OFFER MANAGEMENT
+
+यह एक बहुत महत्वपूर्ण Module होगा।
+
+Admin को एक Complete Scheme Management System चाहिए।
+
+Admin नई Scheme Create, Edit, Activate, Pause और Expire कर सके।
+
+### Scheme Types
+
+1. Percentage Discount
+2. Fixed Amount Discount
+3. Buy 1 Get 1
+4. Buy X Get Y Free
+5. Quantity Based Scheme
+6. Carton Based Scheme
+7. Product Combination Scheme
+8. Company Wise Scheme
+9. Category Wise Scheme
+10. Retailer Special Scheme
+11. Target Achievement Scheme
+12. Limited Time Offer
+13. Festival Scheme
+14. Slab Based Scheme
+
+### Example Schemes
+
+Example 1:
+
+Buy 10 Cartons – Get 1 Carton Free.
+
+Example 2:
+
+Buy 5 Cartons – 5% Discount.
+
+Example 3:
+
+Buy 10 Cartons – ₹100 Extra Discount.
+
+Example 4:
+
+Purchase ₹10,000 – Get Special Offer.
+
+ये केवल Examples हैं। Admin वास्तविक Scheme Details सेट कर सके।
+
+### Scheme Creation Fields
+
+- Scheme Name
+- Company
+- Brand
+- Products
+- Scheme Description
+- Start Date
+- End Date
+- Minimum Quantity
+- Maximum Quantity
+- Carton / Piece Basis
+- Discount Percentage
+- Fixed Discount
+- Free Quantity
+- Eligible Retailers
+- Applicable Beats
+- Scheme Priority
+- Maximum Benefit
+- Scheme Status
+
+### Scheme Visibility
+
+Shopkeeper को New Schemes नाम का अलग Menu दिखाई दे।
+
+Shopkeeper देख सके:
+
+- Scheme Name
+- Company Name
+- Eligible Products
+- Scheme Description
+- Scheme Validity
+- Minimum Purchase Quantity
+- Offer Benefits
+- Scheme Image / Banner
+
+लेकिन Purchase Rate और Distributor Margin कभी न दिखे।
+
+Shopkeeper के Order में लागू Scheme का Benefit स्पष्ट दिखे, यदि वह Retailer को दिखाने के लिए निर्धारित किया गया हो।
+
+### Automatic Scheme Engine
+
+Order Quantity के आधार पर Scheme Automatically Calculate हो।
+
+Scheme एक ही Order में दोबारा गलत तरीके से Apply न हो।
+
+यदि दो Schemes एक साथ लागू हो सकती हैं तो Admin तय कर सके:
+
+- Best Scheme Only
+- Stackable Schemes
+- Highest Benefit
+- Priority Based Scheme
+
+Scheme की Validity खत्म होने पर वह Automatically Inactive हो जाए।
+
+### Scheme Reports
+
+Admin देख सके:
+
+- Scheme Wise Sales
+- Total Discount
+- Free Goods
+- Retailer Wise Benefit
+- Company Wise Performance
+- Scheme Profitability
+- Scheme Target Achievement
+
+Scheme लागू करने से पहले Estimated Margin और Cost Impact भी Calculate हो।
+
+GST और Discount का सही Tax Treatment BUSY और लागू Tax Rules के अनुसार हो।
+
+---
+
+# PART 10 – COMPLAINT MANAGEMENT SYSTEM
+
+Shopkeeper Panel में Complaints & Support का अलग Menu हो।
+
+### Complaint Categories
+
+- Order Related
+- Product Quality
+- Short Quantity
+- Wrong Product
+- Damaged / Leakage Product
+- Billing Issue
+- Payment Issue
+- Delivery Delay
+- Scheme / Discount Issue
+- Salesman Behaviour
+- Delivery Staff Issue
+- Return / Replacement
+- Other
+
+### Complaint Form
+
+- Complaint ID
+- Retailer ID
+- Shop Name
+- Contact Number
+- Complaint Category
+- Related Order ID
+- Related Invoice Number
+- Product Name
+- Description
+- Photo Upload
+- Video Upload (Optional)
+- Complaint Date
+- Priority
+
+Complaint Submit होने पर Unique Complaint ID बने।
+
+### Complaint Status
+
+- Submitted
+- Pending Review
+- Assigned
+- Under Investigation
+- Awaiting Information
+- Resolved
+- Rejected
+- Reopened
+
+Shopkeeper अपनी Complaint Track कर सके।
+
+Complaint Resolve होने पर Feedback और Rating दे सके।
+
+यदि संतुष्ट नहीं है तो Reopen कर सके।
+
+### Admin Complaint Dashboard
+
+Admin देख सके:
+
+- Total Complaints
+- New Complaints
+- Pending
+- In Progress
+- Resolved
+- Reopened
+- Urgent Complaints
+- Average Resolution Time
+
+Admin Complaint को Biller, Salesman या Delivery Team को Assign कर सके।
+
+Internal Notes और Customer Replies अलग रखें।
+
+Complaint निर्धारित समय में Resolve न हो तो Alert आए।
+
+---
+
+# PART 11 – SALESMAN PANEL
+
+Salesman अपने Login से काम करेगा।
+
+Dashboard:
+
+- Today's Target
+- Monthly Target
+- Today's Sales
+- Monthly Sales
+- Total Shops
+- Visited Shops
+- Pending Visits
+- Outstanding Collection
+- New Retailers
+- Pending Orders
+
+### Features
+
+- Beat Wise Shops
+- Village Wise Shops
+- Route Planning
+- Shop Check-in
+- GPS Location
+- Shop Photo
+- New Shop Registration
+- Order Booking
+- Payment Collection
+- Return Request
+- Nil Visit
+- Callback
+- Order History
+- Payment History
+- Outstanding
+- Day Closing
+- Daily Expense
+- KM / Fuel Record
+
+Salesman Carton और Loose Piece Quantity के साथ Order बना सके।
+
+Salesman द्वारा New Shop Registration करने पर Admin / Biller Approval अनिवार्य हो।
+
+Salesman को Admin की Permission के अनुसार ही Rate और Stock दिखाई दें।
+
+---
+
+# PART 12 – PACKER PANEL
+
+Packer के लिए अलग Dashboard हो।
+
+Sections:
+
+1. Pending Packing
+2. Packing in Progress
+3. Ready for Billing
+4. Packing History
+5. Live Godown Stock
+
+हर Order में:
+
+- Order ID
+- Shop Name
+- Product
+- Ordered Cartons
+- Ordered Pieces
+- Packed Cartons
+- Packed Pieces
+- Short Quantity
+- Damage Quantity
+- Out of Stock
+- Notes
+
+Packer के पास Pack All Full और Individual Item Packing के विकल्प हों।
+
+यदि माल उपलब्ध नहीं है तो Short Quantity / Out of Stock दर्ज करे।
+
+Original Order Quantity और Actual Packed Quantity अलग रहें।
+
+Packing Complete होने पर Order Biller को भेजा जाए।
+
+Packer को Rate और Financial Settings Edit करने की अनुमति न हो।
+
+---
+
+# PART 13 – BILLER PANEL
+
+Biller Dashboard:
+
+- Pending Orders
+- Approved Orders
+- Packing Pending
+- Ready for Billing
+- Invoice Pending
+- Invoice Generated
+- Dispatched Orders
+- Payment Verification
+
+Biller:
+
+- Order Details देख सके।
+- Packing Details Verify कर सके।
+- BUSY Invoice Number दर्ज कर सके।
+- Invoice Date दर्ज कर सके।
+- Invoice Amount दर्ज कर सके।
+- BUSY Link दर्ज कर सके।
+- PDF Upload कर सके।
+- Delivery Boy Assign कर सके।
+- Expected Delivery Date दर्ज कर सके।
+- Authorized Permission होने पर Product Availability बदल सके।
+- Shopkeeper Registration Approve कर सके, यदि Admin ने Permission दी हो।
+- Profile Change Requests Approve कर सके, यदि Admin ने Permission दी हो।
+- Login ID Create और Password Reset कर सके, यदि Admin ने Permission दी हो।
+
+Biller को Admin की सभी Financial Settings और Security Permissions स्वतः न मिलें।
+
+---
+
+# PART 14 – DELIVERY BOY PANEL
+
+Delivery Boy को केवल Assigned Orders दिखाई दें।
+
+Dashboard:
+
+- Today's Deliveries
+- Pending Deliveries
+- Completed Deliveries
+- Failed Deliveries
+- Collection Amount
+
+Order Details:
+
+- Shop Name
+- Address
+- Contact Number
+- Invoice Number
+- Invoice PDF
+- Invoice Amount
+- Package Count
+- Delivery Instructions
+
+### Delivery Process
+
+1. Delivery Start
+2. Shop Reached
+3. Delivery Proof
+4. Signature / OTP
+5. Delivered Quantity
+6. Damage / Return
+7. Payment Collection
+8. Delivery Complete
+
+Payment Modes:
+
+- Cash
+- UPI
+- PhonePe
+- Bank Transfer
+- Cheque
+
+हर Delivery का Date, Time और Proof सुरक्षित रहे।
+
+Failed Delivery के लिए Reason दर्ज करना अनिवार्य हो।
+
+Shopkeeper को Order Dispatched और Out for Delivery का Status मिले।
+
+Delivery Boy का Contact Number भी दिखाई दे।
+
+---
+
+# PART 15 – ADMIN PANEL AND BUSINESS CONTROL CENTER
+
+Admin को एक Advanced Dashboard चाहिए।
+
+### Dashboard Overview
+
+- Today's Sales
+- Monthly Sales
+- Total Sales
+- Total Orders
+- Pending Orders
+- Approved Orders
+- Pending Packing
+- Pending Billing
+- Dispatched Orders
+- Delivered Orders
+- Cash Collection
+- UPI Collection
+- Outstanding
+- Pending Payments
+- New Retailers
+- Complaints
+- Low Stock Items
+- Unavailable Items
+
+### Admin Controls
+
+- Product Add / Edit / Disable
+- Product Images
+- Company Master
+- Category Master
+- Product Packing
+- Rate Management
+- Stock Management
+- Scheme Management
+- Retailer Management
+- Staff Management
+- Credit Limit
+- Beat Management
+- Route Management
+- Order Editing
+- Invoice Management
+- Delivery Assignment
+- Payment Approval
+- Complaint Management
+- Returns Approval
+- Website Settings
+- Contact Number Management
+- Terms & Conditions
+- Notification Management
+
+Admin हर Role की Permission Control कर सके।
+
+---
+
+# PART 16 – PURCHASE AND SUPPLIER MANAGEMENT
+
+एक Complete Purchase Module भी जोड़ें।
+
+Features:
+
+- Supplier Master
+- Purchase Order
+- Purchase Entry
+- Purchase Invoice
+- Purchase Return
+- Supplier Outstanding
+- Supplier Payment
+- Purchase History
+- Company Wise Purchase
+- Purchase Rate History
+
+Purchase Entry से Stock Ledger Automatically Update हो।
+
+Supplier Payment और Purchase Bill का हिसाब रखा जाए।
+
+---
+
+# PART 17 – INVENTORY AND GODOWN MANAGEMENT
+
+Inventory Module में:
+
+- Opening Stock
+- Purchase Stock
+- Sales Stock
+- Stock Adjustment
+- Damaged Stock
+- Returned Stock
+- Reserved Stock
+- Available Stock
+- Minimum Stock
+- Low Stock Alert
+- Stock Transfer
+- Godown Wise Stock
+- Product Wise Stock Ledger
+
+Order Approve होने पर जरूरत के अनुसार Stock Reservation हो।
+
+Packing के समय Actual Stock Verify हो।
+
+Stock का कोई भी Adjustment बिना Audit Entry के न हो।
+
+Admin Low Stock Alerts और Reorder Levels सेट कर सके।
+
+---
+
+# PART 18 – RETURN AND REPLACEMENT MANAGEMENT
+
+Shopkeeper Product Return Request कर सके।
+
+Return Reasons:
+
+- Damaged
+- Leakage
+- Expired
+- Wrong Product
+- Short Supply
+- Quality Issue
+- Other
+
+Return Request में:
+
+- Order ID
+- Invoice Number
+- Product
+- Quantity
+- Reason
+- Photo
+- Description
+
+Admin / Authorized Biller Approval दे।
+
+Return Status:
+
+- Requested
+- Under Review
+- Approved
+- Rejected
+- Pickup Pending
+- Received
+- Replacement Issued
+- Credit Note / Adjustment Completed
+
+Return होने पर Stock और Accounts दोनों सही तरीके से Update हों।
+
+---
+
+# PART 19 – NOTIFICATION SYSTEM
+
+हर User को उसके काम के अनुसार Notification मिले।
+
+Shopkeeper Notifications:
+
+- Registration Approved
+- Profile Updated
+- New Scheme
+- Order Placed
+- Order Approved
+- Order Packed
+- Invoice Generated
+- Order Dispatched
+- Delivery Boy Assigned
+- Order Delivered
+- Payment Received
+- Payment Pending
+- Complaint Updated
+
+Salesman Notifications:
+
+- New Retailer Request
+- Assigned Beat
+- Order Updates
+- Payment Updates
+- Target Alerts
+
+Admin Notifications:
+
+- New Registration
+- Profile Approval
+- New Complaint
+- Pending Payment
+- Low Stock
+- Pending Packing
+- Pending Billing
+- Delivery Delay
+- Failed Delivery
+
+Website Notification Center बनाएं।
+
+Email, SMS और WhatsApp Integration वास्तविक Provider के माध्यम से हो।
+
+---
+
+# PART 20 – REPORTS AND BUSINESS ANALYTICS
+
+Admin को Advanced Reports मिलें।
+
+### Sales Reports
+
+- Daily Sales
+- Weekly Sales
+- Monthly Sales
+- Yearly Sales
+- Company Wise Sales
+- Product Wise Sales
+- Retailer Wise Sales
+- Beat Wise Sales
+- Salesman Wise Sales
+
+### Accounts Reports
+
+- Outstanding
+- Payment Collection
+- Cash / UPI / Cheque
+- Party Ledger
+- Receivable Ageing
+- Payment Pending
+- Credit Limit Utilization
+
+### Operations Reports
+
+- Order Processing Time
+- Packing Performance
+- Delivery Performance
+- Pending Orders
+- Failed Deliveries
+- Return Reports
+- Complaint Reports
+
+### Profit Reports
+
+- Company Wise Margin
+- Product Wise Margin
+- Scheme Cost
+- Discount Impact
+- Salesman Performance
+- Retailer Profitability
+
+Reports को Excel, CSV और PDF में Export किया जा सके।
+
+---
+
+# PART 21 – SMART BUSINESS FEATURES
+
+इन अतिरिक्त सुविधाओं को भी जोड़ें:
+
+## A. Smart Reorder Suggestion
+
+पुराने Orders और Sales Pattern के आधार पर Admin को सुझाव मिले कि कौन-सा Product दोबारा खरीदना चाहिए।
+
+## B. Retailer Purchase Reminder
+
+जो Retailer लंबे समय से Order नहीं कर रहा, उसकी List दिखाई दे।
+
+## C. Outstanding Risk Alert
+
+जिन Retailers का Outstanding ज्यादा है या Payment Delay हो रहा है, उन्हें Alert करें।
+
+## D. Salesman Target System
+
+हर Salesman का Monthly Target निर्धारित हो।
+
+Target Achievement और Performance Dashboard बने।
+
+## E. Best Selling Products
+
+सबसे ज्यादा बिकने वाले Products और कम बिकने वाले Products की रिपोर्ट बने।
+
+## F. New Scheme Performance
+
+हर Scheme से कितनी Sales हुई और कितना Discount दिया गया, इसका Analysis हो।
+
+## G. WhatsApp Order Sharing
+
+Shopkeeper अपने Order Confirmation, Invoice PDF और Payment Receipt को WhatsApp पर Share कर सके।
+
+## H. Birthday / Festival Offers
+
+Admin Retailers के लिए Festival Offers और विशेष Messages भेज सके।
+
+## I. Retailer Loyalty Program
+
+Admin चाहे तो Retailer Points या Purchase Based Reward System शुरू कर सके।
+
+Loyalty Rules Admin नियंत्रित करे। बिना Approval कोई Reward Automatically Financial Benefit न बने।
+
+## J. Customer Support Ticket
+
+Complaint के अलावा General Query और Support Ticket की सुविधा हो।
+
+---
+
+# PART 22 – PAPER CUP MANUFACTURING MODULE
+
+Monika Industries में Paper Cup Manufacturing का काम भी होता है।
+
+इसके लिए Distribution ERP से अलग Manufacturing Module बनाएं।
+
+Features:
+
+- Raw Material Purchase
+- Paper Stock
+- Bottom Roll Stock
+- Production Entry
+- Machine Wise Production
+- 60 ml Cup Production
+- 85 ml Cup Production
+- Custom Printed Cup Orders
+- Production Wastage
+- Rejected Cups
+- Finished Goods Stock
+- Carton Packing
+- Manufacturing Cost
+- Production Reports
+- Customer Orders
+- Dispatch Management
+
+Distribution Stock और Manufacturing Stock अलग-अलग रखें।
+
+Manufacturing Cost में Raw Material, Labour, Electricity, Packing, Wastage और Other Expenses शामिल हों।
+
+---
+
+# PART 23 – HR, STAFF AND EXPENSE MANAGEMENT
+
+Admin Staff Management कर सके।
+
+- Employee Details
+- Role
+- Mobile Number
+- Salary
+- Attendance
+- Leave
+- Advance
+- Salary Payment
+- Salesman Target
+- Delivery Boy Performance
+- Daily Expenses
+- Vehicle Details
+- Fuel Expenses
+- KM Records
+
+हर Staff को केवल उसका Authorized Data दिखाई दे।
+
+---
+
+# PART 24 – WEBSITE SETTINGS AND CMS
+
+Admin Website के सभी जरूरी Content Manage कर सके।
+
+- Company Logo
+- Company Name
+- Address
+- Contact Numbers
+- WhatsApp Numbers
+- Email
+- Terms & Conditions
+- Privacy Policy
+- Delivery Policy
+- Return Policy
+- Payment Policy
+- Home Dashboard Banners
+- Scheme Banners
+- Announcements
+- Language Settings
+
+Shopkeeper Portal में सभी जानकारी Professional तरीके से दिखाई जाए।
+
+---
+
+# PART 25 – DESIGN AND USER EXPERIENCE
+
+मुझे सामान्य पुराने ERP जैसा डिजाइन नहीं चाहिए।
+
+एक Unique, Modern और Professional Interface बनाएं।
+
+### Shopkeeper Portal
+
+- Modern Retailer Dashboard
+- Attractive Product Cards
+- Company Wise Product Browsing
+- Simple Cart
+- Easy Quantity Input
+- Order Tracking Timeline
+- Invoice PDF Viewer
+- Outstanding Dashboard
+- Complaint Tracking
+- Scheme Banners
+- Notification Center
+
+### Admin Portal
+
+- Professional Sidebar
+- Advanced Dashboard
+- Data Tables
+- Search and Filters
+- Graphs and Charts
+- Approval Center
+- Live Operations
+- Reports
+- Quick Actions
+
+### Theme
+
+- White / Light Background
+- Deep Navy Blue Primary Colour
+- Professional Accent Colour
+- Clear Icons
+- Rounded Cards
+- Clean Typography
+- Proper Spacing
+- Responsive Tables
+- Desktop Sidebar
+- Mobile Bottom Navigation
+
+Hindi और English दोनों Language Support हो।
+
+Mobile, Tablet और Desktop पर सही तरीके से काम करे।
+
+Website का Design Fast, Clean और Easy to Use होना चाहिए।
+
+---
+
+# PART 26 – SECURITY AND DATABASE
+
+Proper Backend Database तैयार करें।
+
+केवल Browser Local Storage पर निर्भर न रहें।
+
+Database में निम्न Data Modules हों:
+
+- Users
+- Roles
+- Permissions
+- Retailers
+- Staff
+- Products
+- Companies
+- Categories
+- Suppliers
+- Purchases
+- Stock Ledger
+- Orders
+- Order Items
+- Packing
+- Invoices
+- Invoice Files
+- Payments
+- Payment Receipts
+- Deliveries
+- Returns
+- Schemes
+- Complaints
+- Support Tickets
+- Beats
+- Routes
+- Notifications
+- Audit Logs
+- Settings
+- Manufacturing
+- Expenses
+- Attendance
+
+Security Requirements:
+
+- Secure Authentication
+- Role Based Access
+- Field Level Permissions
+- Backend Validation
+- Secure Password Hashing
+- OTP / Reset Link
+- API Security
+- File Access Control
+- Database Backup
+- Audit Logs
+- Duplicate Transaction Protection
+- Session Management
+- Login Attempt Protection
+
+Payment Gateway Credentials और BUSY Credentials Frontend में Store न हों।
+
+हर Financial Transaction का Audit Record बने।
+
+Invoice और Payment को सीधे Delete करने के बजाय Reversal / Correction Workflow हो।
+
+---
+
+# PART 27 – DEVELOPMENT PLAN
+
+पूरा ERP एक बार में अधूरा न बनाएं।
+
+सबसे पहले Existing Project का Audit करें।
+
+इसके बाद Development इन Phases में करें:
+
+Phase 1 – Existing Project Audit and Bug Fixes
+
+Phase 2 – Database and Authentication
+
+Phase 3 – Roles and Permissions
+
+Phase 4 – Shopkeeper Portal and Profile
+
+Phase 5 – New Retailer Registration and Approval
+
+Phase 6 – Product Catalog and Order Management
+
+Phase 7 – Scheme Management
+
+Phase 8 – Packer and Biller Workflow
+
+Phase 9 – BUSY Invoice PDF Integration
+
+Phase 10 – Delivery Management
+
+Phase 11 – Payment Gateway and Accounts
+
+Phase 12 – Complaint and Return Management
+
+Phase 13 – Purchase and Inventory
+
+Phase 14 – Reports and Business Analytics
+
+Phase 15 – Manufacturing Module
+
+Phase 16 – HR and Expense Management
+
+Phase 17 – Security and Backup
+
+Phase 18 – Complete Testing and Deployment
+
+हर Phase के बाद Testing करें।
+
+एक Feature पूरा होने पर ही अगले Feature पर जाएं।
+
+---
+
+# PART 28 – FINAL ACCEPTANCE TESTING
+
+Development Complete होने पर इन सभी चीजों का वास्तविक Test करें:
+
+1. Shopkeeper Login सही काम करे।
+2. Shopkeeper को Rate और Stock न दिखे।
+3. Product Company Wise Search हो।
+4. Carton और Loose Piece दोनों Quantity काम करें।
+5. Admin Product Unavailable कर सके।
+6. New Retailer Registration Approval के बिना Active न हो।
+7. Salesman Registration भी Approval के बिना Active न हो।
+8. Shopkeeper Profile Edit Approval के बाद ही लागू हो।
+9. ID और Password केवल Admin / Authorized Biller Manage कर सके।
+10. Shopkeeper Order History देख सके।
+11. Shopkeeper Order Tracking देख सके।
+12. Shopkeeper Invoice PDF खोल सके।
+13. BUSY Invoice Details सही Order से Link हों।
+14. Shopkeeper Payment History देख सके।
+15. Online Payment Verified होने पर Outstanding Update हो।
+16. New Schemes दिखाई दें और सही Apply हों।
+17. Packer Actual Quantity दर्ज कर सके।
+18. Biller Invoice Generate कर सके।
+19. Delivery Boy Assigned Orders देख सके।
+20. Delivery Proof Submit कर सके।
+21. Shopkeeper Complaint Submit कर सके।
+22. Admin Complaint Resolve कर सके।
+23. Admin सभी Reports देख सके।
+24. Stock Ledger सही Update हो।
+25. हर Financial Action का Audit Log बने।
+26. Mobile और Desktop दोनों पर Website सही चले।
+
+---
+

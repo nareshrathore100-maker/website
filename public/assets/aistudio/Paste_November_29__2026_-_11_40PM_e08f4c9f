@@ -1,0 +1,928 @@
+# MONIKA INDUSTRIES ERP – ADVANCED OUTSTANDING, PACKING TRACKING, PAYMENT GATEWAY, SALESMAN COLLECTION, DAILY CLOSING & EMPLOYEE KYC
+
+मेरे मौजूदा Monika Industries ERP में नीचे दिए गए सभी नए features integrate करो।
+
+सबसे पहले existing project, database, roles, permissions और workflows का पूरा audit करो। पहले से बने हुए किसी भी feature, record या design को बिना जरूरत delete या overwrite मत करना।
+
+सभी features वास्तविक backend और database के साथ बनाओ। केवल UI, demo data या fake buttons मत बनाना। हर action की proper validation, permission, history और testing होनी चाहिए।
+
+BUSY Enterprises 21 को official GST billing और accounting system ही रहने दो। ERP में operational order, payment submission, payment verification, outstanding reference और collection tracking हो। BUSY की accounting को replace या duplicate मत करना।
+
+# 1. SHOPKEEPER DASHBOARD – CURRENT OUTSTANDING AMOUNT
+
+Shopkeeper की Dashboard पर उसका Current Outstanding Amount स्पष्ट दिखाई देना चाहिए।
+
+### Dashboard Cards
+1. Current Outstanding
+2. Total Pending Invoices
+3. Payment Under Verification
+4. Total Verified Payments
+5. Last Payment Date
+6. Last Payment Amount
+7. Recent Orders
+8. Order Tracking
+9. Payment History
+
+### Outstanding Calculation
+
+Shopkeeper का current operational outstanding इस प्रकार calculate हो:
+
+Opening Balance + Verified Invoice Dues - Verified Payments - Approved Adjustments
+
+ध्यान रहे:
+- केवल verified payment से outstanding कम हो।
+- Pending या Under Verification payment से outstanding कम नहीं होना चाहिए।
+- Rejected payment outstanding को कम नहीं करेगा।
+- Salesman द्वारा लिया गया cash payment भी तब तक outstanding कम नहीं करेगा जब तक Biller/Admin closing verify न कर दे।
+- एक ही payment को दो बार adjust नहीं करना है।
+- Partial payment के बाद केवल verified amount ही adjust हो।
+- हर adjustment की history सुरक्षित रहे।
+
+यदि BUSY invoice reference उपलब्ध है तो outstanding को authorized BUSY reconciliation/imported reference के अनुसार maintain करो। ERP अपने आप BUSY में accounting entry होने का दावा न करे।
+
+Shopkeeper को amount तभी दिखाना जब Admin ने उसके role के लिए financial amount visibility enable की हो। Existing price visibility restrictions और credit limit hidden रखने का नियम बरकरार रहे।
+
+# 2. SHOPKEEPER ORDER TRACKING – LIVE PACKING STATUS
+
+Shopkeeper के Sale Orders / Order Tracking section में हर Order का detailed status दिखना चाहिए।
+
+### Order Status Flow
+
+1. Order Placed
+2. Order Approved
+3. Pending for Packing
+4. Packing Started
+5. Packing In Progress
+6. Packing Completed
+7. Ready for Billing / Billing Reference Added
+8. Ready for Delivery
+9. Out for Delivery
+10. Delivered
+11. Partially Delivered
+12. Delivery Failed / Rescheduled
+
+### Packing Start होते ही
+
+जब Packer किसी Shop का Order चुनकर Start Packing पर click करे:
+
+- Order Status तुरंत Packing Started हो।
+- Shopkeeper के Order Tracking में Packing Started दिखाई दे।
+- Packing Start Date और Time दिखाई दे।
+- Packer का नाम और ID internal Admin/Biller view में दिखे।
+- Shopkeeper को notification मिले कि उसका Order packing में चला गया है।
+
+### Order Editing Lock
+
+बहुत जरूरी नियम:
+
+- जब तक Packer Packing Start नहीं करता, Shopkeeper अपने Order को Edit या Cancel कर सकता है, बशर्ते Order अभी editable status में हो।
+- जैसे ही Packer Packing Start करे, Shopkeeper का Edit Order option तुरंत disable हो जाए।
+- Shopkeeper को स्पष्ट संदेश दिखे: "आपका Order Packing में चला गया है। अब Order में बदलाव के लिए Biller/Admin से संपर्क करें।"
+- Salesman और Shopkeeper दोनों के लिए normal editing lock हो।
+- Authorized Admin/Biller correction process के जरिए बदलाव कर सके। Reason और approval history अनिवार्य हो।
+
+### Packer द्वारा Quantity या Item Change
+
+Packer जब packing करता है तो उसे:
+- Quantity कम करने
+- Quantity बढ़ाने
+- Item Remove करने
+- New Item Add करने
+- Out of Stock Mark करने
+- Damaged / Short Quantity दर्ज करने
+- Extra Quantity दर्ज करने
+
+का permission-based option मिले।
+
+हर change के साथ:
+- Original Quantity
+- Final Packed Quantity
+- Added Items
+- Removed Items
+- Shortage
+- Change Reason
+- Packer Name/ID
+- Date/Time
+
+save होना चाहिए।
+
+### Packing End होने पर
+
+जैसे ही Packer Finish Packing पर click करे:
+
+1. Final packed item list save हो।
+2. Final quantities save हों।
+3. New added/removed items update हों।
+4. Order का final packing status update हो।
+5. Shopkeeper के Order Tracking में updated item list दिखाई दे।
+6. Shopkeeper को notification मिले कि Packing Complete हो गई है।
+7. Packer का completion time और history save हो।
+8. अब Shopkeeper को final packed details दिखाई दें, लेकिन normal edit option वापस न खुले।
+
+यदि किसी item या quantity में बदलाव हुआ है तो Shopkeeper को "Updated During Packing" का indication दिखाई दे।
+
+Shopkeeper को वही operational item/quantity details दिखाई दें जो Admin ने उसके role के लिए permitted की हैं। कोई unauthorized rate, purchase price, margin या total amount expose नहीं होना चाहिए।
+
+# 3. SHOPKEEPER PAYMENT CENTRE – MANUAL PAYMENT
+
+Shopkeeper Panel में एक अलग और आसान menu बनाओ:
+
+**MY PAYMENT CENTRE**
+
+इसमें Shopkeeper को:
+- Current Outstanding
+- Total Pending Invoices
+- Invoice-wise Pending Details (authorized amount visibility के अनुसार)
+- Payment Under Verification
+- Verified Payments
+- Rejected Payments
+- Previous Payment History
+
+दिखाई दे।
+
+### Payment के दो मुख्य तरीके
+
+**Option A – Manual Amount Payment**
+
+Shopkeeper खुद Payment Amount enter कर सके।
+
+Fields:
+- Payment Amount
+- Payment Mode
+- Payment Date
+- UTR / Transaction ID (यदि लागू हो)
+- Remarks
+- Screenshot / Proof (Optional)
+
+**Option B – Invoice-wise Payment**
+
+Shopkeeper अपनी Pending Invoice select करे।
+
+- Selected Invoice का outstanding amount auto-fill हो।
+- Full Payment या Partial Payment चुन सके।
+- Multiple invoices में payment allocate करने की सुविधा हो।
+- एक payment कई invoices के लिए हो सकता है।
+- एक invoice के लिए multiple partial payments हो सकते हैं।
+
+Manual Amount को actual outstanding से ज्यादा allow न करो, जब तक Admin ने advance payment की permission न दी हो।
+
+यदि amount visibility disabled है तो Shopkeeper को unauthorized invoice amount expose न करो।
+
+# 4. SHOPKEEPER PAYMENT GATEWAY
+
+जब Shopkeeper Pay Now पर click करे तो proper payment method selection page खुले।
+
+Payment Options:
+1. UPI Apps
+2. PhonePe
+3. Google Pay
+4. Other UPI Apps
+5. Debit Card
+6. Credit Card (if gateway supports)
+7. Net Banking
+8. Other supported gateway methods
+
+Payment gateway integration वास्तविक होना चाहिए।
+
+Admin Control Centre में gateway configuration का option हो:
+- Gateway Provider
+- Merchant Account Configuration
+- API Credentials (secure server-side storage)
+- Webhook Configuration
+- Active / Inactive
+- Test / Live Mode
+- Payment Success / Failure URL
+- Payment Logs
+
+API Secret या payment credentials frontend में expose न हों।
+
+### Payment Success Workflow
+
+Shopkeeper द्वारा payment gateway पर successful payment करने के बाद:
+
+1. Gateway transaction ID प्राप्त हो।
+2. Server-side webhook/API से transaction verify हो।
+3. Payment record create हो।
+4. Payment Status: SUCCESS – UNDER VERIFICATION हो।
+5. Verification के लिए 24-hour review window दिखे।
+6. Admin/Biller Verification Queue में payment दिखाई दे।
+7. Verification से पहले Outstanding कम न हो।
+8. Admin/Biller Approve करे तो payment Verified हो।
+9. Outstanding automatic कम हो।
+10. Payment History update हो।
+11. Receipt generate हो।
+
+यदि gateway transaction वास्तव में failed है तो payment को successful न दिखाओ।
+
+Gateway से वास्तविक payment success और internal invoice adjustment को अलग status में रखो।
+
+### 24-Hour Verification
+
+- Payment submit होने का exact time save हो।
+- 24 घंटे की verification window track हो।
+- Admin/Biller पहले भी verify कर सके।
+- 24 घंटे बाद भी approval के बिना outstanding कम न हो।
+- 24 घंटे पूरे होने पर reminder/alert मिले।
+- Pending payment को automatic verified मत करना।
+- Admin/Biller को overdue verification report मिले।
+
+# 5. PAYMENT USING ANOTHER PERSON'S PHONE
+
+कई बार Shopkeeper अपने मोबाइल से payment नहीं कर पाता और किसी दूसरे व्यक्ति के मोबाइल से payment करता है।
+
+इसके लिए Manual Payment Submission का option बनाओ।
+
+Fields:
+- Shopkeeper Name
+- Payment Amount
+- Payment Mode
+- UTR / Transaction Reference
+- Transaction Date
+- Payment Screenshot
+- Payer Name (Optional)
+- Remarks
+
+Shopkeeper को स्पष्ट instructions दिखें:
+"यदि आपने किसी दूसरे मोबाइल या UPI ID से payment किया है, तो UTR Number, Payment Amount और Transaction Screenshot जमा करें।"
+
+Payment Under Verification में जाए।
+
+Screenshot अकेले payment proof नहीं माना जाए। Admin/Biller को actual bank/gateway record से verify करना होगा।
+
+# 6. PAYMENT RECEIPT – AUTOMATIC NUMBER & PDF
+
+हर payment record के लिए एक unique Receipt Number generate हो।
+
+Receipt Number format:
+
+MI/RCPT/2026-27/000001
+
+यह केवल example format है। Financial year और running serial number के अनुसार sequence automatically continue होना चाहिए।
+
+### Receipt Number Rules
+- हर payment का अलग receipt number।
+- Duplicate receipt number नहीं बनना चाहिए।
+- Concurrent payments में भी unique sequence हो।
+- Rejected payment पर receipt को void/cancel status के साथ history में रखें।
+- Re-approval या correction में पुराने receipt records की history सुरक्षित रहे।
+- Receipt number edit केवल authorized Admin process से हो।
+
+### PDF Payment Receipt Format
+
+Header:
+MONIKA INDUSTRIES
+
+Kewal Aashram ke samne, Mela Chowk, Sojat City
+
+PAYMENT RECEIPT
+
+Fields:
+- Receipt Number
+- Receipt Date
+- Receipt Time
+- Shop Name
+- Shopkeeper Name
+- Mobile Number
+- Village
+- Payment Amount
+- Payment Mode
+- UTR / Transaction ID
+- Related Invoice Numbers
+- Payment Status
+- Previous Outstanding
+- Amount Received
+- Remaining Outstanding
+- Verified By
+- Verification Date/Time
+- Company Stamp/Signature Space
+
+### Receipt Status
+- Payment Submitted – Pending Verification
+- Payment Verified – Approved Receipt
+- Payment Rejected – Rejected Copy / Status
+
+Pending payment की PDF पर स्पष्ट लिखा हो:
+
+"PAYMENT SUBMITTED – UNDER VERIFICATION. THIS IS NOT A VERIFIED PAYMENT RECEIPT."
+
+Verified payment की PDF पर:
+
+"PAYMENT RECEIVED AND VERIFIED"
+
+Receipt:
+- Preview
+- Download PDF
+- Print
+- Share PDF
+
+के विकल्प हों।
+
+### Shopkeeper Payment History
+
+Shopkeeper जब भी अपनी Payment History खोले, हर entry में ये दिखाई दे:
+
+- Receipt Number
+- Payment Date
+- Payment Time
+- Submitted Amount
+- Payment Mode
+- Verification Status
+- Verified Date/Time
+- Previous Outstanding
+- Payment Adjustment
+- Remaining Outstanding
+
+Verified Receipt PDF कभी भी दोबारा download की जा सके।
+
+# 7. SALESMAN – SHOP VISIT PAYMENT COLLECTION
+
+Salesman Panel में एक नया menu बनाओ:
+
+**COLLECT PAYMENT**
+
+जब Salesman किसी Shop पर visit करे तो वह Shop खोलकर Payment Collection कर सके।
+
+उसे दिखाई दे:
+- Shop Name
+- Shopkeeper Name
+- Village
+- Current Outstanding (permission based)
+- Pending Invoice List
+- Previous Payment History
+
+### Payment Collection के दो मुख्य विकल्प
+
+**Option A – Cash Payment**
+
+Salesman Shopkeeper से Cash लेता है तो:
+- Cash Amount Enter करे।
+- Payment Date/Time save हो।
+- Shopkeeper का नाम और Shop ID link हो।
+- Salesman Name और ID auto capture हों।
+- Optional Remarks हों।
+- Receipt Book Numbering का option हो।
+
+Cash Collection की entry तुरंत Salesman के Collection Register में save हो, लेकिन Shopkeeper का Outstanding तुरंत कम न हो और Shopkeeper के verified payment history में न दिखे।
+
+जब तक Salesman Daily Closing submit नहीं करता और Biller/Admin Cash Collection verify नहीं करता, तब तक Cash Payment Pending Collection रहे।
+
+**Option B – Online Payment**
+
+यदि Shopkeeper Salesman के पास ही Online Payment करना चाहता है:
+
+1. Salesman Shopkeeper का profile खोले।
+2. Collect Payment चुने।
+3. Online Payment चुने।
+4. Amount enter करे या authorized Current Outstanding select करे।
+5. System उसी amount का Dynamic QR Code generate करे।
+6. QR Code Shopkeeper को दिखे।
+7. Shopkeeper अपने UPI App से payment करे।
+8. Payment Gateway/Webhook से success verify हो।
+9. Verified transaction Salesman Collection और Shopkeeper Payment History दोनों में save हो।
+10. Outstanding तुरंत reduce हो, क्योंकि इस flow में gateway ने वास्तविक payment confirm कर दिया है।
+
+Dynamic QR की validity और amount transaction से linked होनी चाहिए। QR amount change होने पर पुराना QR invalidate हो। एक ही transaction दो बार credit न हो।
+
+अगर gateway/UPI integration dynamic QR और server-side verification support नहीं करता तो यह feature उपलब्ध होने का दावा मत करना। पहले सही merchant integration configure करना।
+
+# 8. SALESMAN – RECEIPT BOOK / HARD COPY ENTRY
+
+Monika Industries की Physical Receipt Book में अलग serial numbers हो सकते हैं।
+
+इसलिए Salesman Collection में दो अलग Receipt Number options हों।
+
+### Option 1 – Hard Copy Receipt
+
+Salesman:
+- Hard Copy Receipt Number enter करे।
+- Receipt Book Number (Optional) enter करे।
+- Receipt की Photo/PDF upload कर सके।
+- Cash Amount enter करे।
+- Shopkeeper और Date/Time save हों।
+
+Example:
+Hard Receipt No: 1258
+
+### Option 2 – System Generated Receipt
+
+यदि Salesman के पास Physical Receipt Book नहीं है तो system automatically running serial number generate करे।
+
+Example:
+MI/SC/2026-27/000001
+
+### Important
+- Physical Receipt Number और System Receipt Number अलग fields हों।
+- Duplicate Hard Receipt Number पर warning हो।
+- Receipt Book के serial number का history रहे।
+- Uploaded receipt image permanent record के साथ link हो।
+- Salesman अपने पुराने collection receipt को बिना permission delete न कर सके।
+- Admin/Biller सभी receipt records देख सकें।
+
+Cash collection के लिए system receipt एक collection acknowledgement हो सकती है, लेकिन final verified payment receipt केवल closing verification के बाद generate हो।
+
+# 9. SALESMAN – ONLINE PAYMENT VIA DYNAMIC QR
+
+जब Salesman Shop पर हो और Shopkeeper Online Payment करना चाहे तो:
+
+1. Shopkeeper Profile Open
+2. Collect Payment
+3. Online Payment
+4. Select Payment Amount
+
+दो विकल्प हों:
+
+**A. Manual Amount**
+
+Salesman amount enter करे या Shopkeeper द्वारा दिया गया amount enter किया जाए।
+
+**B. Full Outstanding**
+
+Current authorized outstanding auto-fill हो।
+
+फिर:
+- Dynamic QR Generate
+- QR Display
+- Shopkeeper Scans
+- Payment Gateway/UPI Success
+- Server Verification
+- Payment Record
+- Shopkeeper History Update
+- Outstanding Reduce
+- Salesman Collection Report Update
+- Receipt Generate
+
+Payment success होने से पहले किसी भी तरह outstanding reduce न हो।
+
+# 10. SALESMAN DAILY COLLECTION CLOSING
+
+Salesman के लिए अलग menu:
+
+**MY DAILY COLLECTION CLOSING**
+
+इसमें उस दिन के:
+- Cash Collection
+- Online Collection
+- Hard Receipt Collection
+- System Receipt Collection
+- Pending Cash Handover
+- Verified Online Payments
+- Shop-wise Collections
+
+दिखें।
+
+### Closing Process
+
+Salesman:
+1. Daily Collection Summary देखे।
+2. सभी Cash Payments verify करे।
+3. Hard Receipt Photos/Numbers check करे।
+4. Cash Total Confirm करे।
+5. Actual Cash Handover Amount enter करे।
+6. Biller/Admin को submit करे।
+
+### Biller/Admin Verification
+
+Biller/Admin:
+- Salesman Name
+- Shop-wise Cash Collection
+- Hard Receipt Number
+- System Receipt Number
+- Receipt Photo
+- Online Collection
+- Total Cash
+- Actual Handover
+- Difference
+- Remarks
+
+देख सके।
+
+Actions:
+- Verify Closing
+- Reject Closing
+- Request Correction
+- Reopen (Authorized Admin only)
+
+यदि Cash Amount में difference है तो reason mandatory हो।
+
+### Closing के बाद
+
+जब Biller/Admin Cash Closing verify करे:
+- Cash Collection Verified हो।
+- Shopkeeper Payment History update हो।
+- Outstanding automatic reduce हो।
+- Payment Receipt Number generate हो।
+- PDF Receipt available हो।
+- Salesman Collection History update हो।
+
+Cash Handover के बिना cash collection को verified payment न माना जाए, जब तक Admin कोई audited exception approve न करे।
+
+Online gateway verified payments को अलग दिखाओ। उन्हें physical cash handover में शामिल न करो।
+
+# 11. MULTIPLE INVOICES – PAYMENT ALLOCATION
+
+एक Shopkeeper के कई pending Sale Orders/Invoices हो सकते हैं।
+
+इसलिए Payment Centre में:
+- All Pending Invoices
+- Invoice Number
+- Invoice Date
+- Original Invoice Amount (authorized visibility)
+- Previous Payments
+- Current Due
+- Payment Status
+
+दिखें।
+
+एक payment:
+- एक invoice के लिए हो सकता है।
+- Multiple invoices में allocate हो सकता है।
+- General Advance Payment भी हो सकता है।
+
+Payment allocation करते समय:
+- पहले selected invoice की due amount calculate हो।
+- Partial payment support हो।
+- बाकी invoices का due untouched रहे।
+- Unallocated amount अलग advance balance में रहे, यदि Admin ने इसकी अनुमति दी हो।
+- Duplicate invoice allocation न हो।
+- Allocation और reallocation की पूरी history रहे।
+
+# 12. ADMIN / BILLER PAYMENT CONTROL CENTRE
+
+एक central page बनाओ:
+
+**PAYMENT & COLLECTION CONTROL CENTRE**
+
+Sections:
+
+1. Shopkeeper Payments
+2. Gateway Payments
+3. Manual Payments
+4. Payment Under Verification
+5. Salesman Cash Collections
+6. Salesman Online Collections
+7. Salesman Daily Closing
+8. Cash Handover
+9. Hard Copy Receipts
+10. System Generated Receipts
+11. Verified Payments
+12. Rejected Payments
+13. Outstanding Reports
+14. Receipt Search
+
+Filters:
+- Date
+- Shopkeeper
+- Salesman
+- Village
+- Payment Mode
+- Receipt Number
+- Invoice Number
+- Verification Status
+
+Admin और authorized Biller:
+- Approve
+- Reject
+- Request Information
+- Allocate to Invoice
+- View Receipt
+- Download PDF
+- Print
+- View History
+
+सभी actions audit log में save हों।
+
+# 13. EMPLOYEE KYC – SALESMAN, BILLER, PACKER, DELIVERY BOY
+
+Admin Control Centre में:
+
+**EMPLOYEE KYC & DOCUMENT VERIFICATION**
+
+इन सभी roles के लिए KYC process लागू करो:
+- Salesman
+- Biller
+- Packer
+- Delivery Boy
+
+### KYC Form
+
+Fields:
+1. Full Name
+2. Father Name (Optional)
+3. Date of Birth (जहां आवश्यक हो)
+4. Mobile Number
+5. Email
+6. Current Address
+7. Permanent Address (Optional)
+8. Photograph
+9. Identity Document
+10. PAN Card (जहां आवश्यक हो)
+11. Driving Licence (जहां role के लिए आवश्यक हो)
+12. Emergency Contact (Optional)
+
+### Document Upload
+
+- Aadhaar Document (केवल आवश्यक और वैध consent/legal process के अनुसार; जहां संभव हो Masked Aadhaar या वैकल्पिक पहचान स्वीकार हो)
+- PAN Card
+- Driving Licence
+- Employee Photograph
+
+हर document:
+- Mobile Camera
+- Gallery
+- Desktop Upload
+- Preview
+- Replace (permission based)
+- Verification Status
+
+### KYC Security
+- Aadhaar/PAN/Driving Licence documents sensitive personal information हैं।
+- स्पष्ट consent लें।
+- Aadhaar number अनावश्यक रूप से collect न करें।
+- Masked Aadhaar/alternative ID स्वीकार करें जहां संभव हो।
+- Documents encrypted storage में रखें।
+- केवल authorized Admin/authorized verifier को access हो।
+- Documents public URL पर उपलब्ध न हों।
+- Sensitive numbers masked form में दिखें।
+- Download/Preview activity log हो।
+- Retention और deletion policy configure हो।
+- KYC approval के लिए reason और verifier history हो।
+
+### KYC Status
+- Not Submitted
+- Submitted
+- Under Review
+- Approved
+- Rejected
+- Resubmission Required
+
+Admin KYC को Approve/Reject कर सके।
+
+Rejected होने पर reason दिखे और employee दोबारा document upload कर सके।
+
+# 14. EMPLOYEE ACCOUNT ACTIVATION
+
+जब भी नया Salesman, Biller, Packer या Delivery Boy account बनाया जाए:
+
+- Employee अपना KYC submit करे।
+- Terms & Conditions स्वीकार करे।
+- Admin को approval request मिले।
+- Admin KYC और Terms Acceptance verify करे।
+- Approval के बाद ही account Active हो।
+
+Admin को यह permission हो कि वह KYC Pending, KYC Approved, KYC Rejected और Account Suspended status manage कर सके।
+
+Role-wise KYC requirements configure हों। उदाहरण के लिए Driving Licence केवल उन employees के लिए अनिवार्य हो जिनके काम में vehicle driving शामिल है।
+
+# 15. TERMS & CONDITIONS MANAGEMENT – ADMIN
+
+Admin Control Centre में अलग menu:
+
+**EMPLOYEE TERMS & CONDITIONS**
+
+Admin सभी employee roles के लिए अलग-अलग Terms & Conditions बना सके।
+
+Roles:
+- Salesman
+- Biller
+- Packer
+- Delivery Boy
+
+Admin:
+- New Terms Create
+- Edit Terms
+- Publish
+- Deactivate
+- Version History
+- Effective Date
+- Role-wise Terms
+- Language Selection (Hindi/English)
+
+### Employee Acceptance Workflow
+
+जब भी नया Employee account बने या login करे और Terms अभी accept न की हों:
+
+1. Terms & Conditions Popup खुले।
+2. पूरा text scroll करके पढ़ सके।
+3. "I Agree & Accept" Checkbox हो।
+4. Accept Button हो।
+5. Acceptance Date/Time save हो।
+6. Employee ID save हो।
+7. Terms Version save हो।
+8. IP/Device information केवल उचित privacy notice और आवश्यक सीमा में record हो।
+
+### Terms Update
+
+यदि Admin बाद में Terms Edit करके नई Version Publish करे:
+
+- पुराने accepted records सुरक्षित रहें।
+- नई Version के लिए re-acceptance required हो।
+- Employee को updated terms का notification मिले।
+- नई Terms accept होने तक, Admin की configured policy के अनुसार account के sensitive operational actions restrict हों।
+- Emergency/admin override audited हो।
+
+पुराने Terms Acceptance को कभी overwrite मत करना।
+
+# 16. ROLE-WISE PERMISSIONS
+
+### Shopkeeper
+- Current Outstanding (permission based)
+- Own Orders
+- Order Tracking
+- Packing Started Status
+- Packing Completed Status
+- Final Packed Quantity
+- My Payments
+- Manual Payment
+- Invoice Payment
+- Gateway Payment
+- UTR/Screenshot Submission
+- Payment History
+- Verified Receipt PDF
+
+Shopkeeper Packing Started होने के बाद Order edit नहीं कर सके।
+
+### Salesman
+- Shop Visit
+- Current Outstanding (permission based)
+- Invoice Due Details (permission based)
+- Cash Collection
+- Online Dynamic QR Collection
+- Hard Receipt Number
+- System Receipt Number
+- Receipt Photo Upload
+- Daily Collection
+- Daily Closing
+- Collection History
+
+Salesman केवल अपने assigned/authorized shops और collections देखे।
+
+### Packer
+- Assigned Orders
+- Start Packing
+- Quantity Changes
+- Add/Remove Items (permission based)
+- Packing Complete
+- Packing History
+
+Packer को product rate और financial amounts नहीं दिखने चाहिए।
+
+### Biller
+Admin द्वारा अनुमति मिलने पर:
+- Payment Verification
+- Salesman Closing
+- Cash Handover Verification
+- Shopkeeper Outstanding Adjustment
+- Invoice Payment Allocation
+- Receipt Verification
+- KYC Verification (यदि authorized)
+- Terms Management (यदि authorized)
+
+### Admin / Super Admin
+सभी modules का complete access और permission control।
+
+# 17. PAYMENT REPORTS & DASHBOARD ANALYTICS
+
+Admin Dashboard में:
+- Total Current Outstanding
+- Total Verified Collections
+- Pending Payment Verification
+- Gateway Collections
+- Salesman Cash Collections
+- Salesman Online Collections
+- Cash Closing Pending
+- Cash Handover Pending
+- Verified Payments Today
+- Rejected Payments
+- Invoice-wise Due
+- Shopkeeper-wise Outstanding
+- Salesman-wise Collection
+- Village-wise Collection
+- Payment Mode-wise Collection
+
+Reports:
+- Daily Collection Report
+- Monthly Collection Report
+- Shopkeeper Ledger Reference
+- Invoice-wise Payment History
+- Salesman Collection Report
+- Salesman Closing Report
+- Cash Handover Report
+- Payment Verification Report
+- Outstanding Ageing Report
+- Receipt Register
+
+Reports PDF/Excel में export हो सकें और A4 Print Format सही हो।
+
+# 18. DATABASE & SECURITY REQUIREMENTS
+
+Database में अलग linked records maintain करो:
+- Shopkeeper Outstanding Reference
+- Invoice Reference
+- Payment Transaction
+- Payment Allocation
+- Gateway Transaction
+- Manual Payment Submission
+- Salesman Collection
+- Cash Handover
+- Daily Closing
+- Receipt Register
+- Packing Activity
+- Employee KYC
+- Terms Acceptance
+- Audit History
+
+### Critical Rules
+- Payment transaction का unique ID हो।
+- Gateway webhook idempotent हो, ताकि duplicate callback से duplicate payment न बने।
+- Outstanding calculation atomic और transaction-safe हो।
+- Payment approve/reject करने पर history preserve हो।
+- Receipt numbering duplicate न हो।
+- Unauthorized role को sensitive data API से भी न मिले।
+- KYC documents public न हों।
+- Payment credentials frontend में expose न हों।
+- कोई payment screenshot देखकर automatic verified न हो।
+- Pending payment से outstanding कभी कम न हो।
+- Salesman cash payment closing verification से पहले outstanding कम न करे।
+- Gateway-confirmed Salesman QR payment के लिए automatic verified adjustment तभी हो जब server-side confirmation सफल हो।
+
+# 19. FINAL TESTING – REAL END-TO-END WORKFLOWS
+
+इन सभी scenarios को test करो:
+
+**Test A – Packing**
+1. Shopkeeper Order करता है।
+2. Shopkeeper edit कर सकता है।
+3. Packer Shop select करके Start Packing करता है।
+4. Shopkeeper को Packing Started दिखता है।
+5. Edit Option disable हो जाता है।
+6. Packer quantity change और new item add करता है।
+7. Packer Finish Packing करता है।
+8. Shopkeeper को updated item list दिखाई देती है।
+
+**Test B – Shopkeeper Payment**
+1. Shopkeeper manual amount enter करता है।
+2. Payment submit करता है।
+3. Under Verification status दिखता है।
+4. Outstanding unchanged रहता है।
+5. Admin/Biller payment verify करता है।
+6. Outstanding automatic reduce होता है।
+7. Receipt Number generate होता है।
+8. PDF Receipt download होती है।
+9. Payment History में previous और remaining outstanding दिखाई देता है।
+
+**Test C – Salesman Cash**
+1. Salesman Shop visit करता है।
+2. Cash amount enter करता है।
+3. Hard Receipt Number या system receipt select करता है।
+4. Optional receipt photo upload करता है।
+5. Shopkeeper outstanding unchanged रहता है।
+6. Salesman Daily Closing submit करता है।
+7. Biller cash verify करता है।
+8. Shopkeeper payment history update होती है।
+9. Outstanding reduce होता है।
+10. Verified Receipt generate होती है।
+
+**Test D – Salesman Online QR**
+1. Salesman Shopkeeper का profile खोलता है।
+2. Online Payment select करता है।
+3. Amount enter या Full Outstanding select करता है।
+4. Dynamic QR generate होता है।
+5. Shopkeeper payment करता है।
+6. Server-side gateway verification successful होती है।
+7. Payment automatic verified record होता है।
+8. Outstanding reduce होता है।
+9. Salesman Collection Report update होती है।
+10. Shopkeeper Payment History और Receipt update होती है।
+
+**Test E – Employee KYC**
+1. Admin नया Salesman account बनाता है।
+2. Salesman KYC submit करता है।
+3. Terms & Conditions accept करता है।
+4. Admin documents verify करता है।
+5. Admin approve करता है।
+6. Employee account Active होता है।
+7. Admin Terms की नई version publish करता है।
+8. Employee को re-acceptance prompt मिलता है।
+9. Old acceptance history सुरक्षित रहती है।
+
+# 20. FINAL INSTRUCTIONS
+
+इन सभी features को मौजूदा Monika Industries ERP में integrate करो।
+
+किसी existing module को हटाना नहीं है। Existing shopkeeper, salesman, biller, packer, delivery boy, Admin, Village Master, Beat Assignment, Bulk Import, Delivery Assignment, Daily Closing और Website Manager features भी सुरक्षित रखने हैं।
+
+पहले database schema और backend workflows बनाओ, उसके बाद UI integrate करो।
+
+हर role से login करके अलग-अलग testing करो।
+
+अंत में:
+- Implemented Features List
+- Pending Features List
+- Database Changes
+- Payment Gateway Configuration Requirements
+- Security Checks
+- End-to-End Test Results
+
+की report दो।
+
+किसी भी external payment gateway, UPI merchant account या KYC verification service को configured बताकर fake success मत दिखाना। जहां actual provider credentials या verification आवश्यक हो, वहां साफ बताना कि कौन-सी configuration बाकी है।

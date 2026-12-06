@@ -1,0 +1,1098 @@
+# MONIKA INDUSTRIES ERP – COMPLETE ROLE-WISE MENU, EXPENSE MANAGEMENT, APPROVAL WORKFLOW & ADVANCED OPERATIONS SYSTEM
+
+I want you to thoroughly inspect my existing Monika Industries ERP project and upgrade it into a complete, professional, practical, role-based business management system.
+
+This is an enhancement of my existing project, not a request to create an unrelated new demo application.
+
+## 1. IMPORTANT DEVELOPMENT INSTRUCTIONS
+
+Before making any changes:
+
+1. Inspect the complete existing project, including frontend, backend, database, authentication, APIs, existing menus, components and current features.
+2. Identify incomplete features, missing functions, duplicate modules, broken workflows and permission issues.
+3. Preserve all existing working functionality.
+4. Do not remove existing data or working features.
+5. Do not create duplicate modules for the same purpose.
+6. Connect every new feature to the actual database and backend.
+7. Do not create demo-only buttons, fake notifications or non-functional menu items.
+8. All forms, buttons, reports, approvals, filters and actions must work.
+9. Make the system responsive for desktop, tablet and mobile.
+10. Maintain a professional, modern and easy-to-use interface.
+
+If the current project uses localStorage or mock data, inspect it and implement a proper persistent backend/database architecture without losing existing data.
+
+# 2. ERP USER ROLES
+
+The system must support these six main roles:
+
+1. Super Admin
+2. Admin
+3. Biller
+4. Salesman
+5. Packer
+6. Delivery Boy
+
+Every user must have a separate login, dashboard, sidebar menu, submenu, permissions and activity history.
+
+Admin must be able to manage permissions both role-wise and employee-wise.
+
+# 3. ADVANCED MULTI-LEVEL MENU SYSTEM
+
+Create separate, expandable sidebar menus for every role.
+
+Each menu should have:
+- Main menu
+- Multiple submenu options
+- Relevant dashboard widgets
+- Quick action buttons
+- Pending task counters
+- Search and filters
+- Reports
+- Notifications
+- Mobile-friendly navigation
+
+## A. SALESMAN PANEL
+
+Create the following menus:
+
+**1. Dashboard**
+- Today's sales
+- Monthly sales
+- Today's orders
+- Pending orders
+- Completed orders
+- Today's collection
+- Pending collection
+- Today's expenses
+- Pending expense approvals
+- Monthly target and achievement
+- Assigned shops
+- Shops visited
+- Shops not visited
+- Follow-up reminders
+- Recent activities
+
+**2. Shop Management**
+- All Assigned Shops
+- Shop Details
+- Shop Location
+- Contact Shopkeeper
+- Shop Visit History
+- Shop Order History
+- Shop Payment History
+- Outstanding Information (only if authorized and available)
+- Inactive Shops
+- New Shop Request
+- Update Shop Details Request
+
+**3. Order Management**
+- Create New Order
+- Quick Order
+- Repeat Previous Order
+- Draft Orders
+- Submitted Orders
+- Pending Orders
+- Approved Orders
+- Rejected Orders
+- Order History
+- Order Tracking
+- Order Cancellation Request
+
+**4. Visit Management**
+- Start Visit
+- End Visit
+- Shop Visit Check-in
+- GPS Location (with appropriate permission)
+- Visit Photo
+- Shop Not Available
+- Shop Closed
+- Order Not Received
+- Visit Remarks
+- Daily Visit Summary
+
+**5. Collection Management**
+- Add Collection
+- Cash Collection
+- UPI Collection
+- Google Pay
+- PhonePe
+- Paytm
+- Bank Transfer
+- Cheque Collection
+- Collection History
+- Pending Collection
+- Daily Collection Summary
+- Cash Handover to Biller
+- Handover History
+
+Every collection entry must capture shop, amount, payment mode, date/time, reference number where applicable and employee ID.
+
+**6. Expense Management – Salesman**
+
+Salesman must be able to add his own business expenses.
+
+Expense categories:
+- Bike Petrol / Fuel Expense
+- Vehicle Maintenance
+- Bike Repair
+- Puncture / Tyre Expense
+- Travel Expense
+- Food Expense During Field Work
+- Mobile / Internet Expense
+- Parking Expense
+- Toll Expense
+- Shop Visit Related Expense
+- Other Business Expense
+
+Expense form must include:
+- Expense Date
+- Expense Category
+- Amount
+- Description / Reason
+- Shop / Route (optional)
+- Vehicle Number (if applicable)
+- Petrol Quantity (optional)
+- Petrol Rate (optional)
+- Bill / Receipt Photo
+- Additional Attachment
+- Submit for Approval
+
+**Important approval rule:**
+Salesman cannot approve his own expense.
+
+Every salesman expense must first go to the Biller or Admin for approval.
+
+Expense status:
+- Draft
+- Submitted
+- Pending Approval
+- Approved
+- Rejected
+- Revision Required
+- Paid / Reimbursed (if applicable)
+
+Salesman must be able to see:
+- My Expenses
+- Pending Expenses
+- Approved Expenses
+- Rejected Expenses
+- Rejection Reason
+- Approved Amount
+- Payment / Reimbursement Status
+
+After submitting an expense, salesman cannot directly change or delete it. He can request correction or resubmission if permitted.
+
+**7. Follow-up Management**
+- Today's Follow-ups
+- Pending Follow-ups
+- Payment Follow-ups
+- Order Follow-ups
+- Shopkeeper Reminders
+- Add Follow-up Notes
+- Follow-up History
+
+**8. Reports**
+- Daily Sales Report
+- Monthly Sales Report
+- Shop-wise Sales
+- Product-wise Orders
+- Collection Report
+- Visit Report
+- Expense Report
+- Target Achievement
+- Route Performance
+
+**9. My Account**
+- My Profile
+- Change Password
+- Attendance
+- My Activity
+- Notifications
+- Support
+- Logout
+
+# 4. DELIVERY BOY PANEL
+
+Create a separate and complete Delivery Boy dashboard.
+
+**1. Dashboard**
+- Today's Assigned Deliveries
+- Pending Deliveries
+- Completed Deliveries
+- Failed Deliveries
+- Partial Deliveries
+- Today's Collection
+- Pending Cash Handover
+- Today's Expenses
+- Pending Expense Approval
+
+**2. My Deliveries**
+- Assigned Orders
+- Today's Route
+- Order Details
+- Shopkeeper Contact
+- Shop Address
+- Open Map / Navigation
+- Call Shopkeeper
+- Expected Delivery Time
+- Delivery Instructions
+- Invoice Information (only authorized information)
+
+Delivery Boy must only see orders assigned to him.
+
+**3. Delivery Actions**
+- Start Delivery
+- Reached Shop
+- Delivery Confirmation
+- Delivery OTP Verification
+- Upload Delivery Photo
+- Receiver Name
+- Receiver Signature (optional)
+- Delivered Successfully
+- Partial Delivery
+- Delivery Failed
+- Shop Closed
+- Customer Refused
+- Return / Undelivered Reason
+- Add Delivery Remarks
+
+Delivery completion must require backend-verified OTP, except for a specific authorized and audited Admin override.
+
+**4. Payment Collection**
+- Collect Cash
+- UPI Collection
+- Google Pay
+- PhonePe
+- Paytm
+- Bank Transfer
+- Cheque
+- Payment Reference / UTR
+- Upload Payment Proof
+- Collection History
+- Pending Handover
+
+**5. Expense Management – Delivery Boy**
+
+Delivery Boy can submit his own business expenses.
+
+Categories:
+- Petrol / Fuel
+- Vehicle Repair
+- Bike Maintenance
+- Puncture / Tyre
+- Delivery Route Expense
+- Parking
+- Toll
+- Loading / Unloading
+- Food During Delivery Duty
+- Mobile / Internet
+- Other Delivery Expense
+
+Expense form:
+- Date
+- Category
+- Amount
+- Reason
+- Vehicle Number
+- Route / Delivery Reference
+- Petrol Quantity and Rate (optional)
+- Receipt / Bill Photo
+- Notes
+- Submit for Approval
+
+**Approval rule:**
+Every Delivery Boy expense must be approved by Biller or Admin.
+
+Delivery Boy cannot approve, delete or modify an already submitted expense.
+
+He can view:
+- My Expenses
+- Pending Approval
+- Approved
+- Rejected
+- Rejection Reason
+- Approved Amount
+- Reimbursement Status
+
+**6. Cash Handover**
+- Submit Daily Cash
+- Cash Collected
+- Cash Submitted
+- UPI Collection Summary
+- Cheque Summary
+- Handover to Biller
+- Biller Verification
+- Short / Excess Amount
+- Handover Remarks
+- Handover History
+
+**7. Daily Closing**
+- Total Assigned Deliveries
+- Completed
+- Failed
+- Pending
+- Partial
+- Total Cash
+- Total UPI
+- Total Expenses
+- Pending Handover
+- Daily Closing Submission
+
+**8. Reports**
+- Daily Delivery Report
+- Monthly Delivery Report
+- Collection Report
+- Expense Report
+- Failed Delivery Report
+- Cash Handover Report
+
+**9. My Account**
+- Profile
+- Password
+- Attendance
+- Notifications
+- Support
+- Logout
+
+# 5. PACKER PANEL
+
+Create a dedicated Packer panel with the following menus.
+
+**1. Dashboard**
+- New Packing Orders
+- Pending Packing
+- Packing in Progress
+- Completed Packing
+- Correction Requests
+- Shortage Cases
+- Today's Packing Summary
+
+**2. Packing Management**
+- New Orders for Packing
+- Order Details
+- Start Packing
+- Product-wise Packing
+- Carton-wise Packing
+- Loose Pieces
+- Outer Cartons / Sacks / Packages
+- Packing Completed
+- Packing History
+
+**3. Packing Exceptions**
+- Product Shortage
+- Damaged Product
+- Wrong Product
+- Quantity Mismatch
+- Extra Product Found
+- Replacement Request
+- Missing Items
+- Upload Evidence Photo
+- Submit Correction Request
+
+**4. Packing Summary**
+- Total Orders Packed
+- Total Cartons
+- Total Loose Pieces
+- Total Products
+- Pending Packing
+- Correction Pending
+- Daily and Monthly Summary
+
+**5. My Work**
+- Assigned Work
+- Completed Work
+- Pending Work
+- Work History
+- My Performance
+
+**Important:**
+Packer cannot change an approved order or invoice directly. Any shortage, extra item, replacement or quantity change must go through Biller approval and be recorded in the audit history.
+
+Packer should not see purchase rates, profit margins or confidential financial data unless explicitly authorized.
+
+# 6. BILLER PANEL
+
+Biller is responsible for operational order processing, invoice information, packing coordination, delivery assignment, employee collections and expense approvals.
+
+Create the following menus:
+
+**1. Dashboard**
+- Today's Orders
+- New Orders
+- Pending Orders
+- Orders Under Processing
+- Orders Ready for Billing
+- Packing Pending
+- Packing Completed
+- Delivery Pending
+- Dispatched Orders
+- Delivered Orders
+- Pending Collections
+- Pending Expense Approvals
+- Employee Cash Handover
+- Today's Sales Summary
+- Employee-wise Work Summary
+
+**2. Order Management**
+- New Orders
+- All Orders
+- Draft Orders
+- Pending Orders
+- Approved Orders
+- Rejected Orders
+- Processing Orders
+- Order Modification Requests
+- Cancellation Requests
+- Order History
+
+**3. Billing Management**
+- Ready for Billing
+- Create / Update BUSY Invoice Reference
+- BUSY Invoice Number
+- Invoice Date
+- Invoice Amount
+- Upload Original Invoice PDF
+- Invoice Preview
+- Invoice Download
+- Billing History
+
+Do not create a duplicate accounting or GST billing system.
+
+BUSY Enterprises 21 remains the official accounting and GST billing software. ERP should store the invoice reference, date, amount and original PDF for operational use.
+
+**4. Packing Management**
+- Send Order to Packer
+- Assign Packer
+- Packing Status
+- Packing Verification
+- Packing Shortage
+- Damage Reports
+- Extra Item Requests
+- Quantity Correction Requests
+- Approve / Reject Packing Correction
+- Self Packing (if Admin permits)
+- Packing Completed Confirmation
+
+**5. Delivery Management**
+- Orders Ready for Dispatch
+- Assign Delivery Boy
+- Assign Multiple Orders to One Delivery Boy
+- Route-wise Delivery
+- Delivery Tracking
+- Reassign Delivery Boy
+- Delivery Pending
+- Delivered
+- Partial Delivery
+- Failed Delivery
+- Return / Undelivered Orders
+- Delivery Proof
+
+Delivery assignment must be allowed only after the required billing and packing steps are completed, unless Admin has configured a specific exception.
+
+**6. Collection Management**
+- Salesman-wise Collection
+- Delivery Boy-wise Collection
+- Cash Collection
+- UPI Collection
+- Bank Transfer
+- Cheque
+- Payment Proof
+- UTR Verification
+- Pending Cash Handover
+- Verify Handover
+- Collection Discrepancy
+- Daily Collection Summary
+
+Biller must be able to see employee-wise collections and verify cash handovers according to permission.
+
+**7. Expense Management – Biller**
+
+Biller can also submit his own expenses.
+
+Categories:
+- Office Expense
+- Stationery
+- Printing
+- Internet / Mobile
+- Electricity
+- Office Maintenance
+- Tea / Refreshment
+- Transport
+- Loading / Unloading
+- Computer / Printer Repair
+- Other Business Expense
+
+Biller expense form:
+- Expense Date
+- Category
+- Amount
+- Description
+- Bill / Receipt
+- Attachment
+- Submit Expense
+
+**Approval rule for Biller:**
+- Biller cannot approve his own expense.
+- Biller's expense must go to Admin / Super Admin for approval.
+- If a Biller is approving employee expenses, he cannot approve an expense submitted by himself.
+- All approvals must be logged.
+
+**8. Expense Approval Centre**
+
+This is a major module.
+
+Biller should have permission to approve Salesman and Delivery Boy expenses.
+
+Create:
+- Pending Expense Requests
+- Salesman Expenses
+- Delivery Boy Expenses
+- Expense Details
+- Receipt / Bill Preview
+- Approve
+- Reject
+- Request Correction
+- Approved Amount
+- Rejection Reason
+- Approval History
+
+Biller can approve or reject expenses only if Admin has granted permission.
+
+**9. Shopkeeper Management**
+- Shopkeeper List
+- New Registration Requests
+- Approve / Reject Registration
+- Shopkeeper Details
+- Login Access
+- Account Status
+- Complaint Management
+- Shopkeeper Support
+
+**10. Product & Scheme Management**
+- Product List
+- Product Visibility
+- Product Availability Status
+- Scheme Information
+- Shopkeeper Notifications
+- Product Updates
+
+Product price, stock and internal details must be permission-controlled.
+
+**11. Reports**
+- Daily Order Report
+- Monthly Order Report
+- Salesman-wise Orders
+- Shop-wise Orders
+- Product-wise Orders
+- Packing Report
+- Delivery Report
+- Employee Collection Report
+- Expense Report
+- Cash Handover Report
+- Pending Approval Report
+
+**12. Support & Communication**
+- Shopkeeper Complaints
+- Employee Complaints
+- Admin Messages
+- Notifications
+- Announcement Centre
+
+**13. My Account**
+- Profile
+- Change Password
+- My Expenses
+- My Activity
+- Notifications
+- Logout
+
+# 7. ADMIN PANEL – COMPLETE CONTROL CENTRE
+
+Admin should have complete business-level control.
+
+**1. Admin Dashboard**
+- Total Orders
+- Total Sales Summary
+- Pending Orders
+- Orders in Processing
+- Pending Packing
+- Pending Deliveries
+- Completed Deliveries
+- Employee-wise Performance
+- Salesman-wise Sales
+- Delivery Boy Performance
+- Employee Collections
+- Total Expenses
+- Pending Expense Approvals
+- Approved Expenses
+- Rejected Expenses
+- Cash Handover Pending
+- Daily / Weekly / Monthly Reports
+- Alerts and Notifications
+
+**2. Employee Management**
+- Add Employee
+- Edit Employee
+- Deactivate Employee
+- Employee Profile
+- Assign Role
+- Assign Route
+- Assign Shops
+- Assign Delivery Areas
+- Attendance
+- Employee Activity
+- Employee Performance
+- Employee Login Management
+- Reset Password
+- Access Permissions
+
+**3. Employee Menu & Permission Manager**
+
+Admin must control every role's menu and submenu.
+
+For every role and individual employee, provide these permissions:
+
+- View
+- Add
+- Edit
+- Delete
+- Submit
+- Approve
+- Reject
+- Verify
+- Assign
+- Reassign
+- Export
+- Print
+- Download
+- View Reports
+
+Admin should be able to enable or disable any menu or submenu.
+
+If a feature is disabled, the employee must not be able to access it through direct URLs or APIs.
+
+**4. Expense Management – Admin**
+
+Admin can add expenses directly for business purposes.
+
+Admin expense categories:
+- Office Rent
+- Electricity
+- Salary / Labour
+- Vehicle Expense
+- Fuel Expense
+- Maintenance
+- Raw Material Related Operational Expense
+- Packaging Expense
+- Loading / Unloading
+- Transport
+- Internet / Telephone
+- Office Supplies
+- Repair
+- Miscellaneous Business Expense
+
+Admin expense form:
+- Expense Date
+- Expense Category
+- Amount
+- Description
+- Paid To
+- Payment Mode
+- Reference Number
+- Receipt / Bill Upload
+- Notes
+- Save Expense
+
+Admin can:
+- Add Expense
+- View All Expenses
+- Edit Expense (with audit log)
+- Approve / Reject Employee Expenses
+- View Employee-wise Expenses
+- View Category-wise Expenses
+- View Monthly Expenses
+- Export Expense Reports
+- Mark Reimbursement as Paid
+- Record Payment Date and Mode
+
+**5. Expense Approval Rules**
+
+Create the following approval hierarchy:
+
+| Expense submitted by | Approval authority |
+|---|---|
+| Salesman | Biller or Admin |
+| Delivery Boy | Biller or Admin |
+| Biller | Admin / Super Admin |
+| Packer | Admin / authorized Biller |
+| Admin | Super Admin |
+| Super Admin | No lower-level approval |
+
+Important rules:
+
+1. No employee can approve their own expense.
+2. Admin can approve or reject all employee expenses.
+3. Biller can approve Salesman and Delivery Boy expenses only if permission is enabled.
+4. Packer expense submission can be enabled or disabled by Admin.
+5. Admin's own expenses must be visible to Super Admin for approval if a separate Super Admin exists.
+6. Super Admin can configure the approval hierarchy.
+7. Every approval and rejection must have employee ID, date, time and remarks.
+8. Rejected expenses must show the reason.
+9. Approved expenses must not silently change.
+10. Any change after approval must create a new revision or correction entry.
+11. Maintain a complete expense audit trail.
+
+**6. Expense Payment / Reimbursement Management**
+
+Separate expense approval from expense payment.
+
+Expense status should include:
+- Submitted
+- Pending Approval
+- Approved
+- Partially Approved
+- Rejected
+- Reimbursement Pending
+- Reimbursed / Paid
+- Closed
+
+Admin or authorized Biller can record:
+- Approved Amount
+- Paid Amount
+- Pending Amount
+- Payment Mode
+- Payment Reference
+- Payment Date
+- Payment Remarks
+
+An approved expense does not automatically mean it has been paid.
+
+**7. Reports & Analytics**
+
+Create detailed reports:
+- Employee-wise Expense Report
+- Category-wise Expense Report
+- Monthly Expense Report
+- Daily Expense Report
+- Approved Expense Report
+- Rejected Expense Report
+- Pending Approval Report
+- Paid / Unpaid Reimbursement Report
+- Salesman-wise Collection
+- Delivery Boy-wise Collection
+- Cash Handover Report
+- Salesman Performance
+- Delivery Performance
+- Order Performance
+- Packing Performance
+
+Allow date filters, employee filters, category filters, status filters, Excel/PDF export and print.
+
+**8. Business Settings**
+- Company Details
+- Logo
+- User Management
+- Roles & Permissions
+- Expense Categories
+- Approval Rules
+- Notification Settings
+- SMS Settings
+- Email Settings
+- Language Settings
+- Security Settings
+- Backup Settings
+- Audit Logs
+
+# 8. SUPER ADMIN PANEL
+
+Super Admin should have full system-level authority.
+
+- Manage Admin Accounts
+- Manage All Roles
+- Global Permissions
+- Approval Hierarchy
+- System Settings
+- Database Monitoring
+- Audit Logs
+- Security Logs
+- Login History
+- Failed Login Attempts
+- Backup / Restore Controls
+- System Configuration
+- Admin Activity Monitoring
+
+Super Admin should be able to monitor changes made by Admin and other employees.
+
+# 9. COMMON NOTIFICATION & POPUP SYSTEM
+
+Create a central notification system for every panel.
+
+Notifications should appear as:
+- Bell icon notifications
+- Dashboard alerts
+- Important popup notifications
+- Pending task counters
+- Read / Unread status
+- Notification history
+
+Examples:
+
+**For Salesman:**
+- Your expense is pending approval.
+- Your petrol expense has been approved.
+- Your expense was rejected. Please check the reason.
+- New shop has been assigned.
+- Today's follow-up is pending.
+- Your order status has changed.
+
+**For Delivery Boy:**
+- New delivery assigned.
+- Delivery pending.
+- Collection handover pending.
+- Your expense is pending approval.
+- Your expense has been approved / rejected.
+
+**For Packer:**
+- New packing order assigned.
+- Packing correction requested.
+- Packing approval completed.
+
+**For Biller:**
+- New order received.
+- Packing completed.
+- Delivery pending.
+- New employee expense submitted.
+- Cash handover pending.
+- Expense approval pending.
+
+**For Admin:**
+- New expense submitted.
+- Biller expense pending.
+- Employee expense approval pending.
+- Cash handover discrepancy.
+- Delivery failure alert.
+- Inactive shop alert.
+- System permission changed.
+
+Admin should be able to create announcements and popup notifications for selected roles, employees or shopkeepers.
+
+Important announcements should be highlighted until read.
+
+# 10. ADVANCED EMPLOYEE EXPENSE FEATURES
+
+Add these important controls:
+
+1. Expense categories should be configurable by Admin.
+2. Admin can set a maximum expense limit per category.
+3. Admin can set daily, weekly or monthly expense limits per employee.
+4. Admin can make receipt upload mandatory for selected categories.
+5. Petrol expenses should optionally capture litres, rate per litre and vehicle number.
+6. Admin can compare petrol expenses with route distance if the required data is available.
+7. Duplicate expense warning should check employee, date, amount, category and receipt/reference.
+8. Expense entries must record the submitting employee and device/session information where appropriate.
+9. Employees must only see their own expenses.
+10. Biller sees only expenses allowed by his permissions.
+11. Admin sees all expenses.
+12. Approved expense records must not be deleted without an authorized correction process.
+13. Export reports should include approval and payment status.
+14. Expense approval should never be confused with employee salary or accounting payment.
+15. Keep expense records operational; do not create a duplicate full accounting ledger.
+
+# 11. SHOPKEEPER PANEL – REVIEW AND COMPLETE
+
+Check the existing Shopkeeper panel and complete missing functions.
+
+Menus:
+- Dashboard
+- Product Catalogue
+- Company-wise Products
+- Search Products
+- Create Order
+- Repeat Previous Order
+- Cart
+- My Orders
+- Order Tracking
+- Invoice Details
+- Download Invoice PDF
+- Delivery Status
+- My Payments (only verified information)
+- Schemes & Offers
+- Notifications
+- Complaints
+- Support
+- My Profile
+- Change Password
+
+Important:
+- Shopkeeper cannot see purchase rate, internal stock quantity, profit or margin.
+- Shopkeeper must only see permitted selling prices and product information.
+- Product visibility must be controlled by Admin.
+- Shopkeeper should receive important scheme popups when opening the panel.
+- Shopkeeper must see delivery confirmation and actual delivery date.
+- Shopkeeper should be able to submit a complaint and track its resolution.
+
+# 12. UNIVERSAL SEARCH SYSTEM
+
+Add a powerful search bar for each role.
+
+Search should show only records the logged-in user is authorized to access.
+
+Examples:
+- Shop name
+- Order number
+- Product name
+- Invoice number
+- Employee name
+- Expense ID
+- Delivery ID
+- Collection reference
+
+Search results should be filtered according to role permissions.
+
+# 13. IMPORTANT BUSINESS WORKFLOW
+
+Implement the following connected workflow:
+
+**Order to Delivery:**
+
+Shopkeeper / Salesman creates order
+→ Biller reviews order
+→ Biller prepares or records BUSY invoice details
+→ Order goes to Packer
+→ Packer completes packing or submits correction request
+→ Biller verifies packing
+→ Biller assigns Delivery Boy
+→ Delivery Boy receives assigned orders
+→ Delivery Boy completes delivery using OTP
+→ Delivery proof is saved
+→ Collection is recorded if applicable
+→ Cash handover is submitted
+→ Biller verifies handover
+→ Admin monitors all activities.
+
+**Expense to Approval:**
+
+Salesman / Delivery Boy submits expense
+→ Expense appears in Biller Approval Centre and Admin dashboard
+→ Biller or Admin reviews receipt and details
+→ Approve / Reject / Request Correction
+→ Employee receives notification
+→ Approved expense moves to Reimbursement Pending if payment is due
+→ Authorized person records payment
+→ Expense becomes Paid / Reimbursed
+→ Expense appears in reports.
+
+**Biller Expense:**
+
+Biller submits expense
+→ Admin / Super Admin receives approval request
+→ Admin / Super Admin approves or rejects
+→ Biller receives notification
+→ Reimbursement status is tracked separately.
+
+**Admin Expense:**
+
+Admin records business expense
+→ Super Admin can review and approve it if configured
+→ Expense is recorded with complete audit history.
+
+# 14. ROLE-BASED SECURITY
+
+Implement real backend-level authorization.
+
+- Do not rely only on hiding frontend menus.
+- Every API must validate role and permissions.
+- Employees cannot access another employee's private records.
+- Salesman cannot see other salesmen's expenses unless authorized.
+- Delivery Boy cannot see unassigned deliveries.
+- Packer cannot modify approved invoices.
+- Biller cannot approve his own expense.
+- Shopkeeper cannot see another shopkeeper's orders or invoices.
+- Sensitive information must be protected.
+- Passwords must be securely hashed.
+- Email login OTP must be verified on the backend.
+- Keep an audit log for important changes.
+- Record who performed every approval, rejection, modification and reassignment.
+
+# 15. BUSY ACCOUNTING INTEGRATION BOUNDARY
+
+Monika Industries uses BUSY Enterprises 21 for official accounting and GST billing.
+
+Do not create duplicate:
+- Purchase accounting
+- Supplier accounting
+- GST accounting
+- Profit & Loss
+- Balance Sheet
+- Bank reconciliation
+- Complete accounting ledger
+
+ERP should manage operational activities and store:
+- BUSY Invoice Number
+- Invoice Date
+- Invoice Amount
+- Original Invoice PDF
+- Delivery Status
+- Collection Information
+- Employee Expense Information
+- Operational Approval Records
+
+Any future BUSY integration must use a proper verified integration or import/export process. Never claim that an invoice or payment has been posted in BUSY unless the integration confirms it.
+
+# 16. UI / UX DESIGN REQUIREMENTS
+
+Create a modern professional ERP interface.
+
+- Clean sidebar with expandable menus.
+- Role-specific dashboard.
+- Multiple submenu options.
+- Clear icons.
+- Dashboard summary cards.
+- Search and filter options.
+- Tables with sorting and pagination.
+- Status badges.
+- Confirmation dialogs for sensitive actions.
+- Receipt and invoice preview.
+- Mobile responsive layout.
+- Fast loading.
+- Hindi and English language support.
+- Easy navigation for non-technical employees.
+
+Use consistent colors, typography, spacing and layout across all panels.
+
+# 17. FINAL TESTING & COMPLETION REQUIREMENTS
+
+After implementation, test every role separately.
+
+Test these scenarios:
+
+1. Salesman submits petrol expense and Biller approves it.
+2. Salesman submits expense and Admin rejects it with a reason.
+3. Delivery Boy submits fuel expense and Admin approves it.
+4. Delivery Boy cannot approve his own expense.
+5. Biller submits office expense and Admin receives the request.
+6. Biller cannot approve his own expense.
+7. Admin submits an expense and Super Admin can review it if configured.
+8. Packer submits a packing correction and Biller approves it.
+9. Biller assigns multiple completed orders to a Delivery Boy.
+10. Delivery Boy cannot see orders not assigned to him.
+11. Delivery Boy completes a delivery using the correct OTP.
+12. Cash handover is verified by Biller.
+13. Shopkeeper cannot access another shopkeeper's data.
+14. Salesman cannot access another Salesman's private expenses.
+15. Disabled menu permissions are also blocked through direct API access.
+16. Notifications appear for the correct roles.
+17. Reports calculate totals correctly and do not double-count collections or expenses.
+18. Existing working features continue to function.
+
+## FINAL INSTRUCTION
+
+Do not stop after designing menus or dashboards.
+
+Build complete functional modules with database tables, backend APIs, validation, permissions, approval workflows, notifications, reports and audit logs.
+
+First inspect the existing project, then prepare a clear list of existing features, missing features and implementation changes. After that, implement the changes in a structured way.
+
+Do not remove existing data or replace working modules unnecessarily.
+
+The final result should be a reliable, scalable and professional ERP system for Monika Industries, where Admin has complete control and every employee gets only the features and information required for their work.

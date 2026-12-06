@@ -1,0 +1,6 @@
+{
+  "name": "VyaparDistro - Sales & Delivery Management",
+  "description": "Comprehensive FMCG distribution system with OTP login, role-based access for Admin, Biller, Salesman, Delivery Boy, and Retailer Shopkeeper Portal, promo schemes, beat routing, BUSY invoice linking, GPS tracking, and payment management.",
+  "requestFramePermissions": ["camera", "geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

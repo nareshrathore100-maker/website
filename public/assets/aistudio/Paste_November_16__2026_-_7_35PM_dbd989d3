@@ -1,0 +1,1243 @@
+# MONIKA INDUSTRIES ERP – ENTERPRISE LEVEL SUPER ADMIN PANEL
+
+मेरे मौजूदा Monika Industries ERP में एक Advanced Enterprise-Level Super Admin Panel बनाओ।
+
+यह Panel पूरे ERP का Central Control System होगा। Admin को Shopkeeper, Salesman, Biller, Packer, Delivery Boy और अन्य सभी Users पर पूर्ण नियंत्रण मिलना चाहिए।
+
+Admin पूरे Business का काम एक ही Dashboard से Monitor, Manage, Approve, Edit, Hold, Block और Control कर सके।
+
+Design किसी बड़े FMCG Distributor, Wholesale Business और Manufacturing Company के ERP जैसा Professional होना चाहिए।
+
+सिर्फ Demo Dashboard नहीं बनाना है। सभी Features Existing Database, Backend, Authentication और दूसरे ERP Modules से वास्तविक रूप से Connected होने चाहिए।
+
+# PART 1 – SUPER ADMIN DASHBOARD
+
+## 1. Main Dashboard – Complete Business Overview
+
+Admin Login करते ही एक Professional Dashboard खुले जिसमें पूरे Business की Live स्थिति दिखाई दे।
+
+### Business Overview Cards
+
+- Today's Total Orders
+- Today's Total Sales
+- Monthly Sales
+- Total Shopkeepers
+- Active Shopkeepers
+- New Shop Registrations
+- Active Salesmen
+- Active Billers
+- Active Packers
+- Active Delivery Boys
+- Today's Collections
+- Total Outstanding
+- Total Pending Payments
+- Pending Billing
+- Pending Packing
+- Pending Packing Approvals
+- Pending Delivery
+- Open Complaints
+- Stock Shortage
+- Orders on Hold
+
+सभी Cards पर Click करने से संबंधित Details खुलें।
+
+### Today's Work Summary
+
+Admin को आज का पूरा काम दिखाई दे:
+
+- कितने Orders आए?
+- कितने Orders Salesmen ने लिए?
+- कितने Orders Shopkeepers ने Direct किए?
+- कितने Orders Biller ने Phone पर लिए?
+- कितने Bills बने?
+- कितने Orders Packed हुए?
+- कितने Orders Dispatch हुए?
+- कितने Orders Deliver हुए?
+- कितने Payments Collect हुए?
+- कितने Follow-ups Pending हैं?
+- कितने Complaints Open हैं?
+
+Date Filter:
+- Today
+- Yesterday
+- Last 7 Days
+- This Month
+- Last Month
+- Custom Date Range
+
+### Live Work Status
+
+एक Live Activity Dashboard बनाओ जिसमें सभी Employees का वर्तमान Operational Status दिखाई दे।
+
+उदाहरण:
+
+| Employee | Role | Current Status | Pending Work |
+|---|---|---|---:|
+| Ramesh | Salesman | Visiting Shops | 8 |
+| Suresh | Biller | Creating Bills | 4 |
+| Mohan | Packer | Packing Order | 3 |
+| Rajesh | Delivery | Out for Delivery | 6 |
+
+यह केवल उदाहरण है। वास्तविक Status Login, Activity और Work Records से आए।
+
+Status:
+- Active
+- Working
+- Available
+- On Break
+- Busy
+- Offline
+- On Leave
+- Suspended
+
+ध्यान दें: किसी व्यक्ति को Working तभी दिखाएं जब वास्तविक Activity या Work Status उपलब्ध हो। केवल Login होने का मतलब यह नहीं कि वह काम कर रहा है।
+
+# PART 2 – COMPLETE USER MANAGEMENT
+
+## 2. All Users Management
+
+Admin को सभी Users की एक जगह पूरी सूची मिले।
+
+User Types:
+1. Super Admin
+2. Admin
+3. Biller
+4. Salesman
+5. Packer
+6. Delivery Boy
+7. Shopkeeper
+8. Future Employee Roles
+
+हर User के लिए:
+- User Name
+- Employee ID / Retailer ID
+- Login ID
+- Role
+- Mobile Number
+- Email ID
+- Address
+- Joining Date
+- Assigned Area / Beat
+- Assigned Warehouse
+- Account Status
+- Last Login
+- Last Activity
+- Permissions
+- Pending Work
+
+Search:
+- Name
+- ID
+- Mobile
+- Email
+- Role
+- Status
+
+Filters:
+- Active
+- Inactive
+- Blocked
+- Suspended
+- On Leave
+- Pending Approval
+
+## 3. New Employee Create करना
+
+Admin किसी भी समय नया Employee बना सके।
+
+Create Employee के विकल्प:
+- New Salesman
+- New Biller
+- New Packer
+- New Delivery Boy
+- New Admin
+- Other Employee
+
+हर Employee के लिए Form:
+
+- Employee Name
+- Employee ID (Auto Generate)
+- Father's Name (Optional)
+- Profile Photo
+- Mobile Number
+- Alternate Mobile
+- Email ID
+- Complete Address
+- City / Village
+- Tehsil
+- District
+- State
+- PIN Code
+- PAN Card
+- Aadhaar Document (केवल आवश्यक और कानूनी रूप से अनुमत स्थिति में)
+- Joining Date
+- Designation
+- Department
+- Salary Details (Restricted)
+- Reporting Manager
+- Assigned Beat / Area
+- Assigned Warehouse
+- Account Status
+- Login Method
+- Permissions
+
+Login Method:
+- Email OTP
+- Login ID + Password
+
+Mobile OTP Login नहीं होना चाहिए।
+
+Admin Account Create करते समय Temporary Password Generate या Secure Reset Link भेज सके।
+
+## 4. Employee Profile Edit
+
+Admin किसी भी Employee की Profile Edit कर सके:
+
+- Name
+- Mobile
+- Email
+- Address
+- Designation
+- Department
+- Assigned Area
+- Reporting Manager
+- Joining Date
+- Status
+- Permissions
+- Login Settings
+
+Sensitive Changes का Audit Log अनिवार्य हो।
+
+Employee की पुरानी जानकारी और Edit History सुरक्षित रहे।
+
+## 5. Employee Account Control
+
+Admin निम्नलिखित Actions कर सके:
+
+- Activate Account
+- Deactivate Account
+- Temporarily Block
+- Permanently Disable
+- Suspend Employee
+- Put on Leave
+- Reactivate Account
+- Reset Password
+- Force Logout
+- Revoke Active Sessions
+- Change Login ID (Controlled Process)
+- Disable Login
+- Assign New Role
+
+किसी Employee को Block करने पर वह तुरंत नए Login या Restricted Actions नहीं कर सके।
+
+उसके Pending Orders, Collections और Assigned Work को सुरक्षित रखा जाए और Reassignment का विकल्प मिले।
+
+## 6. Login and Password Security
+
+Admin को सभी Employees के Login Management पर नियंत्रण मिले।
+
+Admin देख सके:
+- Login ID
+- Assigned Role
+- Last Login
+- Failed Login Attempts
+- Password Last Changed
+- Active Sessions
+- Device / Browser Information
+- Account Lock Status
+
+लेकिन किसी का Original Password Plain Text में कभी न दिखे।
+
+Admin:
+- Password Reset कर सके।
+- Temporary Password Generate कर सके।
+- Password Reset Link भेज सके।
+- Force Password Change लागू कर सके।
+- सभी Active Sessions Logout कर सके।
+
+Passwords Secure Hashing से Store हों। OTP और Password किसी भी Admin या Employee को Plain Text में उपलब्ध न हों।
+
+# PART 3 – ADVANCED ROLE AND PERMISSION MANAGEMENT
+
+## 7. Complete Permission Control System
+
+Admin के पास हर User का Access कम या ज्यादा करने की सुविधा हो।
+
+एक Advanced Permission Management System बनाओ।
+
+Permissions के स्तर:
+
+1. View
+2. Add
+3. Edit
+4. Delete / Archive
+5. Approve
+6. Reject
+7. Hold
+8. Release
+9. Export
+10. Print
+11. Assign
+12. Reassign
+13. Manage Access
+
+हर Module की Permission अलग हो।
+
+उदाहरण:
+
+| Module | View | Add | Edit | Approve |
+|---|---|---|---|---|
+| Orders | Yes | Yes | Yes | Yes |
+| Billing | Yes | Yes | Yes | Yes |
+| Payments | Yes | Yes | Yes | Yes |
+| Shopkeepers | Yes | Yes | Yes | Yes |
+| Packing | Yes | Yes | Yes | Yes |
+| Delivery | Yes | Yes | Yes | Yes |
+| Products | Yes | Yes | Yes | Yes |
+| Complaints | Yes | Yes | Yes | Yes |
+
+यह केवल उदाहरण है। Admin हर User के लिए हर Permission अलग-अलग सेट कर सके।
+
+### Permission Templates
+
+पहले से बने Templates हों:
+
+- Full Admin
+- Limited Admin
+- Biller
+- Senior Biller
+- Salesman
+- Senior Salesman
+- Packer
+- Delivery Boy
+- Custom Role
+
+Admin एक Role की Permissions दूसरे User को Copy कर सके और बाद में Modify भी कर सके।
+
+### Field Level Permissions
+
+केवल Module Access नहीं, बल्कि हर Sensitive Field की Permission भी हो।
+
+उदाहरण:
+- Purchase Rate
+- Selling Rate
+- Profit Margin
+- Credit Limit
+- Outstanding
+- Payment Details
+- Salary
+- Employee Documents
+- GST Details
+- Customer Personal Details
+
+Admin तय करे कि कौन सा Employee क्या देख सकता है और क्या Edit कर सकता है।
+
+### Temporary Permissions
+
+Admin किसी Employee को सीमित समय के लिए विशेष Permission दे सके।
+
+उदाहरण:
+- केवल आज के लिए Payment Edit Permission।
+- 2 दिन के लिए Additional Billing Permission।
+- एक विशेष Shop का Account Edit Permission।
+
+Expiry होने पर Permission अपने आप बंद हो जाए।
+
+**महत्वपूर्ण:** Permissions Backend पर लागू हों। केवल Frontend में Menu छिपाना Security नहीं माना जाएगा।
+
+# PART 4 – BILLER RIGHTS AND ADMIN CONTROL
+
+## 8. Biller के सभी Rights Admin के पास भी हों
+
+Admin के पास Biller के सभी अधिकार होने चाहिए।
+
+Admin:
+- किसी भी Shopkeeper का Bill Create कर सके।
+- Bill Details Edit / Correct कर सके।
+- BUSY Invoice Details Update कर सके।
+- Bill PDF Upload / Replace कर सके।
+- Invoice Correction Approve कर सके।
+- Payment Entry कर सके।
+- Payment Correct कर सके।
+- Payment Allocation बदल सके।
+- Outstanding Correct कर सके।
+- Shopkeeper Profile Edit कर सके।
+- New Shopkeeper Approve कर सके।
+- Shopkeeper ID Create कर सके।
+- Account Hold / Unhold कर सके।
+- Notice भेज सके।
+- Complaint देख और Resolve कर सके।
+- Salesman Follow-up देख सके।
+- Phone Order Create कर सके।
+- Packer Correction Approve कर सके।
+- Delivery Boy Assign / Reassign कर सके।
+
+सभी Financial Corrections का Proper Accounting Record और Audit Trail होना चाहिए।
+
+BUSY में जरूरी Adjustment भी किया जाना चाहिए। ERP में बदलाव कर देना BUSY में Accounting Correct करने का विकल्प नहीं है।
+
+## 9. Complete Order Management
+
+Admin किसी भी Order को खोलकर उसकी पूरी जानकारी देख सके।
+
+Order में:
+- Original Order
+- Order Source
+- Shopkeeper Name
+- Salesman Name
+- Product Details
+- Original Quantity
+- Revised Quantity
+- Packing Details
+- Invoice Details
+- Delivery Details
+- Payment Status
+- Order History
+
+Admin:
+- Order Edit
+- Add Product
+- Remove Product
+- Change Quantity
+- Hold Order
+- Release Order
+- Cancel Order
+- Assign Packer
+- Assign Biller
+- Assign Delivery Boy
+- Change Priority
+- Change Delivery Date
+
+कर सके।
+
+हर Change का Reason और History सुरक्षित रहे।
+
+Issued Invoice या Confirmed Payment को चुपचाप बदलने की अनुमति न हो। आवश्यक Accounting Correction / Reversal / Credit Note का Record बने।
+
+# PART 5 – SHOPKEEPER MANAGEMENT
+
+## 10. Complete Shopkeeper Control
+
+Admin सभी Shopkeepers को Manage कर सके।
+
+Admin:
+- New Shopkeeper Add
+- Registration Approve
+- Registration Reject
+- Shopkeeper ID Create
+- Login Access Manage
+- Profile Edit
+- Shopkeeper Details Correct
+- GST / PAN Update
+- Address Change
+- Mobile / Email Change
+- Village / Beat Change
+- Salesman Assign
+- Credit Limit Set
+- Credit Limit Change
+- Account Hold
+- Account Release
+- Account Lock
+- Account Unlock
+- Notice Send
+- Complaint Resolve
+- Order History View
+- Bill History View
+- Payment History View
+- Outstanding View
+- Shopkeeper Deactivate
+
+## 11. Shopkeeper Account Restriction
+
+Admin किसी भी Shopkeeper को अलग-अलग प्रकार से Restrict कर सके।
+
+**A. Temporary Order Hold**
+- Login चालू रहे।
+- पुरानी History दिखाई दे।
+- Bills और Payments दिखाई दें।
+- नया Order Place न कर सके।
+
+**B. Full Account Lock**
+- Login रोक दिया जाए।
+- केवल Admin या Authorized User Unlock कर सके।
+
+**C. Credit Limit Restriction**
+- Credit Limit Cross होने पर नया Credit Order Block हो।
+- Admin की Policy के अनुसार Paid Order की अनुमति हो सकती है।
+
+**D. Manual Hold**
+- Admin किसी भी कारण से Shopkeeper Account Hold कर सके।
+- Hold Reason और Release Condition लिखना अनिवार्य हो।
+
+Shopkeeper को स्पष्ट Notice दिखे।
+
+# PART 6 – EMPLOYEE LIVE MONITORING
+
+## 12. All Employee Activity Dashboard
+
+Admin सभी Employees की Activity एक जगह देख सके।
+
+### Salesman Monitoring
+- Today's Visits
+- Shops Visited
+- Orders Taken
+- Sales Amount
+- Collection Amount
+- Follow-ups Pending
+- Call Back Required
+- Missed Visits
+- New Shop Registrations
+- Daily / Monthly Target
+
+### Biller Monitoring
+- Bills Created
+- Bills Pending
+- Bills Corrected
+- Payments Entered
+- Payment Corrections
+- Orders Pending Billing
+- Complaints Resolved
+- Pending Approvals
+- Shopkeeper Follow-ups
+
+### Packer Monitoring
+- Orders Assigned
+- Packing Started
+- Packing Completed
+- Pending Packing
+- Partial Packing
+- Stock Shortage
+- Correction Requests
+- Packages Prepared
+- Average Packing Time
+
+### Delivery Boy Monitoring
+- Orders Assigned
+- Orders Delivered
+- Orders Pending
+- Failed Deliveries
+- Collections
+- Returns
+- Delivery Time
+- Customer Complaints
+
+Admin किसी भी Employee की Activity पर Click करके Detailed History देख सके।
+
+## 13. Pending Work and Delay Monitoring
+
+एक Advanced Pending Work Control Center बनाओ।
+
+उदाहरण:
+
+| Work | Assigned | Completed | Pending |
+|---|---:|---:|---:|
+| Billing | 20 | 15 | 5 |
+| Packing | 30 | 22 | 8 |
+| Delivery | 25 | 18 | 7 |
+| Salesman Visits | 40 | 32 | 8 |
+| Complaints | 10 | 6 | 4 |
+
+यह वास्तविक Database से Calculate हो।
+
+Admin देख सके:
+- किसके पास कितना Pending Work है।
+- सबसे पुराना Pending Work कौन सा है।
+- किस काम की Deadline निकल गई है।
+- किस Employee का Workload अधिक है।
+- किस Order पर कोई काम नहीं कर रहा है।
+- किस Approval में देरी हो रही है।
+
+Admin Work Reassign कर सके।
+
+## 14. Employee Attendance and Day Closing
+
+Admin:
+- Employee Attendance देख सके।
+- Daily Login / Logout देख सके।
+- Leave Requests Approve / Reject कर सके।
+- Day Closing Reports देख सके।
+- Salesman Collection Summary देख सके।
+- Delivery Cash Collection देख सके।
+- Packer Daily Work Report देख सके।
+- Biller Daily Billing Report देख सके।
+
+Location / GPS Tracking केवल स्पष्ट कार्य-उद्देश्य, Employee Transparency और उचित Permission के साथ हो। बिना आवश्यकता Continuous Background Tracking न हो।
+
+# PART 7 – ADMIN APPROVAL CENTER
+
+## 15. Central Approval Management
+
+Admin के लिए एक अलग Approval Center बनाओ।
+
+इसमें सभी Pending Requests दिखाई दें:
+
+- New Shopkeeper Approval
+- New Employee Approval (जहाँ लागू हो)
+- Profile Change Request
+- Credit Limit Increase
+- Bill Correction
+- Payment Correction
+- Packing Quantity Correction
+- Extra Item Approval
+- Product Replacement Approval
+- Stock Adjustment
+- Order Cancellation
+- Delivery Date Change
+- Delivery Correction
+- Account Unlock Request
+- Complaint Escalation
+- Special Discount Approval
+
+हर Request में:
+- Request ID
+- Request By
+- User Role
+- Related Order / Shop / Invoice
+- Old Details
+- Requested Details
+- Reason
+- Request Date
+- Priority
+
+Admin:
+- Approve
+- Reject
+- Ask for More Details
+- Forward to Another Authorized User
+
+कर सके।
+
+Approval का पूरा History Record रहे।
+
+## 16. High Priority Notification Center
+
+Admin को हर Critical Action की Notification मिले।
+
+High Priority Alerts:
+- Packing Correction Pending
+- Bill Correction Pending
+- Payment Dispute
+- High Outstanding
+- Shopkeeper Order Hold
+- Stock Shortage
+- Employee Account Block Request
+- Delivery Delay
+- Complaint Escalation
+- Pending Approval
+- Failed Login Attempts
+- Unusual Account Activity
+
+Notification में:
+- Alert Title
+- Related User
+- Related Order
+- Priority
+- Date & Time
+- Action Required
+
+दिखे।
+
+Admin Alert को Open, Assign, Resolve या Close कर सके।
+
+# PART 8 – PRODUCT, STOCK AND INVENTORY MANAGEMENT
+
+## 17. Complete Product Management
+
+Admin को सभी Product का Full Control मिले।
+
+Admin:
+- New Product Add
+- Product Edit
+- Product Delete / Archive
+- Company Add
+- Brand Add
+- Category Add
+- Product Image Upload
+- Barcode Add
+- MRP Update
+- Selling Rate Update
+- Purchase Rate Update
+- GST Update
+- Carton Conversion Set
+- Loose Piece Unit Set
+- Product Availability Set
+- Product Scheme Manage
+
+Product Status:
+- Available
+- Temporarily Unavailable
+- Discontinued
+- Hidden
+
+Product Stock:
+- Available Stock
+- Reserved Stock
+- Packed Stock
+- Damaged Stock
+- Expired Stock
+- Returned Stock
+
+Stock Adjustment के लिए:
+- Reason
+- Old Stock
+- New Stock
+- Adjusted By
+- Approval
+- Date & Time
+
+अनिवार्य हो।
+
+Stock में किसी भी प्रकार की बदलाव की History हो।
+
+## 18. Purchase and Supplier Management
+
+Admin के लिए Supplier Management Module भी बनाओ।
+
+- Supplier Add
+- Supplier Profile
+- Supplier Contact
+- Purchase Order
+- Purchase Invoice
+- Purchase Payment
+- Supplier Outstanding
+- Purchase Return
+- Supplier Ledger
+- Company-wise Purchase
+- Product-wise Purchase
+
+Supplier और Purchase Data वास्तविक Records से जुड़ा हो।
+
+# PART 9 – COMPLETE FINANCE CONTROL
+
+## 19. Financial Dashboard
+
+Admin को पूरा Financial Overview मिले:
+
+- Total Sales
+- Total Purchase
+- Total Collection
+- Total Outstanding
+- Total Receivables
+- Supplier Payables
+- Cash Collection
+- UPI Collection
+- Bank Collection
+- Pending Payments
+- Credit Notes
+- Debit Notes
+- Sales Returns
+- Purchase Returns
+
+Reports:
+- Daily Sales
+- Monthly Sales
+- Company-wise Sales
+- Product-wise Sales
+- Salesman-wise Sales
+- Shopkeeper-wise Sales
+- Payment Collection
+- Outstanding Ageing
+- Profit / Margin (Authorized Data Only)
+
+BUSY Accounting और ERP Financial Records के बीच Reconciliation Report हो।
+
+किसी भी Financial Record को बिना Audit और Accounting Adjustment के Delete न किया जाए।
+
+# PART 10 – WEBSITE MANAGEMENT / CMS
+
+## 20. Website Content Management
+
+Admin को Website Edit करने के लिए अलग CMS Panel मिले।
+
+Admin बिना Coding के Website पर Content Update कर सके।
+
+### Website Sections
+- Home Page
+- Company Profile
+- About Us
+- Products
+- Product Categories
+- Brands / Companies
+- Offers and Schemes
+- Contact Us
+- Notices
+- Banners
+- Images
+- Announcements
+- Footer
+- Terms & Conditions
+- Privacy Policy
+
+### Admin Website Controls
+
+- New Banner Add
+- Banner Replace
+- Banner Remove
+- Text Edit
+- Images Upload
+- Product Images Change
+- Product Display Order
+- Category Display
+- Scheme Banner
+- Offer Start Date
+- Offer Expiry Date
+- Notice Publish
+- Notice Expiry
+- Mobile View Preview
+- Desktop View Preview
+
+Admin पहले Preview देख सके और फिर Publish करे।
+
+Website पर Publish होने के बाद ही Shopkeeper को Changes दिखाई दें।
+
+CMS के माध्यम से Login, Payment या Sensitive Security Settings को अनजाने में Modify करने की अनुमति न हो।
+
+## 21. Notification and Announcement Management
+
+Admin सभी Shopkeepers को Notice भेज सके या Selected Shopkeepers को Notice भेज सके।
+
+Admin Employees के लिए भी Internal Announcement भेज सके।
+
+उदाहरण:
+- New Scheme
+- Holiday Notice
+- Delivery Delay
+- Payment Reminder
+- New Product Launch
+- Important Company Notice
+
+Audience Select करने का विकल्प:
+- All Shopkeepers
+- Selected Shopkeepers
+- Specific Village
+- Specific Beat
+- Selected Salesmen
+- All Employees
+- Selected Roles
+
+# PART 11 – REPORTS AND BUSINESS ANALYTICS
+
+## 22. Advanced Reports
+
+Admin को निम्नलिखित Reports मिलें:
+
+**Sales Reports**
+- Daily / Weekly / Monthly
+- Salesman Wise
+- Shopkeeper Wise
+- Village Wise
+- Company Wise
+- Product Wise
+
+**Employee Reports**
+- Attendance
+- Performance
+- Activity
+- Pending Work
+- Login History
+- Work Completion
+
+**Order Reports**
+- Order Source
+- Order Status
+- Cancelled Orders
+- Pending Orders
+- Partial Orders
+- Average Order Value
+
+**Packing Reports**
+- Packer Wise
+- Packing Time
+- Shortage
+- Quantity Correction
+- Package Count
+
+**Delivery Reports**
+- Delivery Boy Wise
+- On-time Delivery
+- Late Delivery
+- Failed Delivery
+- Collection
+
+**Financial Reports**
+- Outstanding
+- Payment Collection
+- Payment Corrections
+- Bill Corrections
+- Reconciliation
+
+**Complaint Reports**
+- Category Wise
+- Employee Wise
+- Pending / Resolved
+- Resolution Time
+
+Reports को Excel, CSV और PDF में Export करने का विकल्प हो। Export Permission केवल Authorized Users को मिले।
+
+# PART 12 – SECURITY AND SYSTEM CONTROL
+
+## 23. Audit Log – किसने क्या किया?
+
+Admin पूरे ERP की Activity History देख सके।
+
+Audit Log में:
+- User Name
+- User ID
+- User Role
+- Action
+- Module
+- Old Value
+- New Value
+- Reason
+- Date
+- Server Time
+- Related Order / Invoice / Shop
+- Approval Details
+
+सभी Critical Actions का Record रहे।
+
+Audit Logs सामान्य Users द्वारा Delete या Modify न किए जा सकें।
+
+## 24. Security Settings
+
+Admin को Security Control मिले:
+
+- Password Policy
+- Session Expiry
+- Login Attempt Limit
+- Account Lockout
+- Force Password Reset
+- Active Session Management
+- Device / Browser Login History
+- Two-Factor Authentication (जहाँ उपलब्ध हो)
+- Email OTP Configuration
+- Permission Change Alerts
+- Suspicious Activity Alerts
+
+Admin अपने अलावा किसी User का Plain Text Password न देख सके।
+
+## 25. Database Backup and Recovery
+
+Admin के लिए:
+- Automated Backup Status
+- Manual Backup
+- Backup History
+- Backup Date and Time
+- Restore Request
+- Database Health
+- Failed Backup Alerts
+
+का विकल्प हो।
+
+Backup सुरक्षित और Access Controlled हो। Restore जैसे Critical Actions पर Confirmation और अतिरिक्त Security लागू हो।
+
+Database Restore से पहले Current Data का Backup लेना अनिवार्य हो।
+
+# PART 13 – FUTURE BUSINESS EXPANSION
+
+## 26. Multi-Warehouse Management
+
+भविष्य में Monika Industries के एक से अधिक Godown या Warehouse हो सकते हैं।
+
+इसलिए Admin:
+- New Warehouse Add
+- Warehouse Address
+- Warehouse Manager Assign
+- Stock Transfer
+- Warehouse-wise Stock
+- Warehouse-wise Orders
+- Warehouse-wise Packing
+- Warehouse-wise Reports
+
+Manage कर सके।
+
+## 27. Manufacturing Module
+
+Monika Industries Paper Cup Manufacturing भी करती है।
+
+इसलिए Future Manufacturing Module के लिए Admin Control तैयार करो:
+
+- Manufacturing Products
+- Raw Material
+- Production Entry
+- Machine Details
+- Daily Production
+- Wastage
+- Finished Goods
+- Packaging
+- Production Reports
+- Raw Material Stock
+- Finished Goods Stock
+
+यह Module अलग से Activate / Deactivate किया जा सके।
+
+## 28. Multi-Branch and Expansion Ready
+
+भविष्य में अलग-अलग Branch, Area या Warehouse जोड़ने की सुविधा हो।
+
+Admin:
+- Branch Create
+- Branch Manager Assign
+- Branch-wise Employees
+- Branch-wise Shopkeepers
+- Branch-wise Stock
+- Branch-wise Sales
+- Branch-wise Reports
+- Branch-wise Permissions
+
+Manage कर सके।
+
+# PART 14 – PROFESSIONAL ADMIN MENU
+
+## 29. Admin Sidebar Structure
+
+Admin Panel का Menu इस प्रकार बनाओ:
+
+1. Dashboard
+   - Business Overview
+   - Live Activity
+   - Pending Work
+   - Alerts
+
+2. User Management
+   - All Users
+   - Add Employee
+   - Salesmen
+   - Billers
+   - Packers
+   - Delivery Boys
+   - Admin Users
+   - Shopkeepers
+   - Login Management
+
+3. Roles & Permissions
+   - Role Management
+   - Permission Matrix
+   - Custom Roles
+   - Temporary Access
+   - Access History
+
+4. Orders
+   - All Orders
+   - New Orders
+   - Pending Orders
+   - Order Corrections
+   - Order Hold
+   - Cancelled Orders
+
+5. Billing
+   - All Bills
+   - Create Bill
+   - Bill Corrections
+   - BUSY Integration
+   - PDF Management
+
+6. Packing
+   - All Packing
+   - Pending Packing
+   - Correction Approvals
+   - Stock Shortage
+   - Packing Reports
+
+7. Delivery
+   - Delivery Schedule
+   - Assign Delivery
+   - Delivery Monitoring
+   - Delivery Reports
+
+8. Shopkeepers
+   - All Shops
+   - New Registrations
+   - Profile Management
+   - Credit Limits
+   - Account Restrictions
+   - Notices
+   - Shopkeeper History
+
+9. Finance
+   - Payments
+   - Outstanding
+   - Payment Corrections
+   - Receipts
+   - Financial Reports
+
+10. Products & Inventory
+    - Product Management
+    - Add Product
+    - Companies
+    - Categories
+    - Stock Management
+    - Stock Adjustment
+
+11. Suppliers & Purchase
+    - Suppliers
+    - Purchase Orders
+    - Purchase Bills
+    - Supplier Payments
+
+12. Employee Monitoring
+    - Salesman Activity
+    - Biller Activity
+    - Packer Activity
+    - Delivery Activity
+    - Attendance
+    - Pending Work
+
+13. Complaints
+    - All Complaints
+    - Open
+    - Escalated
+    - Resolved
+
+14. Website CMS
+    - Home Page
+    - Banners
+    - Products
+    - Schemes
+    - Notices
+    - Pages
+    - Footer
+
+15. Reports & Analytics
+    - Sales
+    - Finance
+    - Inventory
+    - Employees
+    - Orders
+    - Packing
+    - Delivery
+
+16. System Settings
+    - General Settings
+    - Business Details
+    - Notifications
+    - Security
+    - Backup
+    - Audit Logs
+    - Database Health
+
+# PART 15 – PROFESSIONAL DESIGN
+
+## 30. Admin UI / UX Design
+
+Design किसी बड़े Distribution ERP जैसा होना चाहिए।
+
+Desktop:
+- Left Sidebar Navigation
+- Top Header
+- Global Search
+- Notification Bell
+- Profile Menu
+- Main Dashboard
+- Advanced Tables
+- Filters
+- Quick Actions
+
+Mobile:
+- Responsive Sidebar
+- Compact Dashboard
+- Important Cards
+- Search
+- Notifications
+- Quick Actions
+
+Design Guidelines:
+- Clean White / Light Background
+- Professional Navy / Blue Theme
+- Limited Accent Colors
+- Modern Cards
+- Clear Typography
+- Professional Tables
+- Status Indicators
+- High Priority Alerts
+- Loading Indicators
+- Empty States
+- Error Messages
+- Confirmation Dialogs
+
+Admin Dashboard पर बहुत ज्यादा जानकारी एक साथ न भरें। Important Information ऊपर और बाकी जानकारी अलग Modules में व्यवस्थित हो।
+
+# PART 16 – FINAL TESTING
+
+## 31. Acceptance Tests
+
+Development Complete होने के बाद निम्नलिखित Tests करो:
+
+1. Admin नया Salesman बना सके।
+2. Admin नया Biller बना सके।
+3. Admin नया Packer बना सके।
+4. Admin नया Delivery Boy बना सके।
+5. Admin किसी Employee की Profile Edit कर सके।
+6. Admin Account Block / Unblock कर सके।
+7. Admin Password Reset कर सके।
+8. Admin किसी User की Permissions बढ़ा या घटा सके।
+9. Permission बदलते ही Backend Access Update हो।
+10. Admin Biller के सभी Authorized Rights इस्तेमाल कर सके।
+11. Admin किसी Shopkeeper की History देख और Correct कर सके।
+12. Admin Payment Correction कर सके।
+13. Admin Bill Correction कर सके।
+14. Admin Packing Correction Approve / Reject कर सके।
+15. Admin Delivery Assignment कर सके।
+16. Admin Salesman, Biller, Packer और Delivery Boy की Activity देख सके।
+17. Admin Pending Work और Live Status देख सके।
+18. Admin Shopkeeper को Temporary Order Lock कर सके।
+19. Admin Shopkeeper को Notice भेज सके।
+20. Admin Product Add और Edit कर सके।
+21. Admin Website Content Edit और Publish कर सके।
+22. Admin Complaints Resolve कर सके।
+23. Admin सभी Critical Actions का Audit Log देख सके।
+24. Admin Reports Export कर सके।
+25. Admin Database Backup Status देख सके।
+26. Admin Original Invoice और Payment History सुरक्षित रख सके।
+27. Admin किसी भी Employee की Active Session Revoke कर सके।
+28. Admin सभी Roles की Access Permissions सही तरीके से Test कर सके।
+
+# FINAL DEVELOPMENT INSTRUCTION
+
+सबसे पहले मेरे Existing ERP Project का पूरा Technical Audit करो।
+
+Existing:
+- Shopkeeper Panel
+- Salesman Panel
+- Biller Panel
+- Packer Panel
+- Delivery Boy Panel
+- Admin Panel
+
+सभी Modules के वर्तमान Database, APIs, Login System, Roles और Permissions को समझो।
+
+इसके बाद Super Admin Panel को Existing ERP के साथ Integrate करो।
+
+कोई Existing Feature Delete या Break मत करो।
+
+Admin को Full Control दो, लेकिन Security, Audit Trail और Data Integrity को बनाए रखो।
+
+हर Critical Action Backend पर Validate होना चाहिए।
+
+Frontend में Menu Hide करने को Permission Security न मानो।
+
+सभी Modules में एक Central Role-Based Access Control System इस्तेमाल करो।
+
+सभी Financial, Order, Stock, Billing, Payment और Employee Changes का History Record सुरक्षित रखो।
+
+Development को चरणों में करो:
+1. Existing Project Audit
+2. Database and Permission Architecture
+3. User Management
+4. Admin Dashboard
+5. Approval Center
+6. Order, Billing and Finance Control
+7. Employee Monitoring
+8. Inventory and Website CMS
+9. Reports and Analytics
+10. Security and Testing
+
+अंत में स्पष्ट बताओ:
+- कौन से Features Complete हैं।
+- कौन से Features Tested हैं।
+- कौन से Features अभी Pending हैं।
+- कौन से External Integrations के लिए API या Credentials चाहिए।
+- Database में क्या बदलाव किए गए।
+- सभी Roles की Permissions कैसे लागू की गईं।
+
+कोई भी Fake Data, Fake Notification, Dummy Approval या Fake Integration को Live Feature बताकर प्रस्तुत न करो।

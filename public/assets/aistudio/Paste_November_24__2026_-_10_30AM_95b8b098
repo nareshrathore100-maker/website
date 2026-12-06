@@ -1,0 +1,923 @@
+# MONIKA INDUSTRIES – COMPLETE SUPER ADMIN CONTROL CENTRE, BANKING & UPI, APPROVAL WORKFLOW, PRODUCT PRICE CONTROL, PHOTO ORDER PROCESSING AND FULL WEBSITE DESIGN PORTAL
+
+## MAIN INSTRUCTION
+
+First, thoroughly audit the complete existing Monika Industries ERP project, including frontend, backend, database, authentication, APIs, user roles, permissions, all existing dashboards, menus, workflows and responsive layouts.
+
+Do not create a separate disconnected demo application.
+
+Upgrade the existing application and integrate all new features into its existing architecture. Preserve all working features and existing data. Do not remove or break existing functionality.
+
+Before coding, identify missing features, incomplete buttons, non-functional forms, localStorage-only demo logic, missing backend operations and database problems.
+
+Implement real, persistent, production-ready functionality. Every Create, Edit, Save, Approve, Reject, Upload, Delete, Assign and Publish button must perform its actual action and save changes to the database.
+
+# PART 1 – SUPER ADMIN CONTROL CENTRE
+
+Create a professional Super Admin Control Centre with the following main menus:
+
+1. Dashboard & Business Overview
+2. Product / Item Management
+3. Category & Brand Management
+4. User & Employee Management
+5. Roles & Permissions
+6. Shopkeeper Management
+7. Order Management
+8. Biller Management
+9. Packer Management
+10. Delivery Management
+11. Banking & UPI Payment Settings
+12. Payment Verification & Reconciliation
+13. Collection & Cash Closing
+14. Approval Centre
+15. Product Price Visibility Manager
+16. Scheme & Notification Management
+17. Website & Content Management
+18. Catalogue PDF Management
+19. Expense Management
+20. Reports & Analytics
+21. Security & Login Settings
+22. Activity Logs & Change History
+23. Backup & System Settings
+
+Every menu must open a fully functional page with appropriate Create, Edit, View, Search, Filter, Save and permission-controlled actions.
+
+# PART 2 – PRODUCT / ITEM MANAGEMENT
+
+Create a complete Product Management section.
+
+Admin must have:
+
+- New Item
+- All Items
+- Edit Item
+- Update Item
+- Duplicate Item
+- Activate / Deactivate
+- Archive Item
+- Product Categories
+- Company / Brand Management
+- Product Image Management
+- Bulk Import / Export
+
+New Item form must include:
+
+1. Product Name
+2. Brand / Company
+3. Category
+4. SKU / Item Code
+5. Barcode (optional)
+6. Product Main Image – Upload
+7. Additional Product Images
+8. Packing Size
+9. Carton Quantity
+10. Loose Unit
+11. Selling Rate
+12. Product Description
+13. Product Availability
+14. Active / Inactive
+15. Website Visibility
+16. Shopkeeper Visibility
+17. Salesman Visibility
+18. Packer Visibility
+19. Product Display Order
+
+IMAGE UPLOAD IS IMPORTANT:
+
+Whenever Admin or an authorized user creates a new item, provide a visible image upload field.
+
+Support mobile camera, gallery, desktop file upload, image preview, crop, rotate, replace and remove.
+
+Save the image permanently using secure file storage and its database reference. Do not lose the image after refreshing the website.
+
+Existing product list must show thumbnail, item name, brand, SKU, status and authorized actions.
+
+Every existing product must have a working Edit button. Editing must update the actual database record.
+
+# PART 3 – BANKING & UPI PAYMENT MANAGEMENT
+
+Create a separate Admin menu named:
+
+BANKING & UPI PAYMENT SETTINGS
+
+The purpose is to allow Shopkeepers to pay Monika Industries digitally.
+
+Admin must be able to configure the business's receiving payment details.
+
+## A. Bank Account Management
+
+Add New Bank Account form:
+
+- Bank Name
+- Account Holder Name
+- Account Number
+- Confirm Account Number
+- IFSC Code
+- Branch Name
+- Account Type
+- Account Display Name
+- Primary Account toggle
+- Active / Inactive
+- Show to Shopkeeper toggle
+- Payment Purpose
+- Effective Date
+
+Allow multiple receiving bank accounts if required.
+
+Admin can add, edit, activate, deactivate or change the primary account.
+
+Sensitive account details must be visible only to authorized Admin users. Mask account numbers in ordinary screens.
+
+Never request or store bank login passwords, debit card PINs, internet banking credentials or OTPs.
+
+## B. UPI Management
+
+Add New UPI Account:
+
+- UPI Display Name
+- Business UPI ID / VPA
+- Merchant Name
+- Linked Bank Account
+- UPI QR Code Upload
+- Generate QR Code (where supported)
+- Payment Description
+- Active / Inactive
+- Primary UPI toggle
+- Show to Shopkeeper toggle
+
+Provide multiple UPI IDs and QR codes.
+
+Shopkeeper should be able to see the configured payment methods and scan the official Monika Industries QR code.
+
+## C. Shopkeeper Payment Page
+
+Create a professional Payment page in the Shopkeeper Portal.
+
+Display:
+
+- Business name
+- Official UPI ID
+- Official QR Code
+- Bank transfer details, if enabled
+- Payment instructions
+- Payment reference / order reference
+- Payment amount only where the Shopkeeper is authorized to see the payable amount
+- Download payment instructions
+
+Provide supported payment methods:
+
+1. UPI
+2. QR Code
+3. Bank Transfer
+4. Integrated Payment Gateway, if configured
+
+Do not expose internal purchase rates, margins, profit or employee collection data.
+
+## D. Payment Verification
+
+Create a proper Payment Verification System.
+
+Payment status:
+
+- Initiated
+- Pending
+- Successful
+- Failed
+- Under Verification
+- Verified
+- Rejected
+- Refunded
+
+For integrated payment gateways, verify payments using authenticated server-side callbacks/webhooks and transaction references.
+
+For direct UPI or bank transfers without automatic verification, allow Shopkeeper to submit:
+
+- Transaction ID / UTR
+- Payment Date
+- Amount, if visible to that Shopkeeper
+- Payment Method
+- Optional payment screenshot
+
+Admin must verify the transaction against the actual bank/payment record before marking it verified.
+
+A screenshot or uploaded receipt alone must never be treated as confirmed payment.
+
+Prevent duplicate transaction IDs and duplicate payment credits.
+
+Create a Payment Verification queue with Approve, Reject, Request Information and View Details options.
+
+Maintain a complete payment history.
+
+IMPORTANT: Do not claim that money has been received merely because a QR code or UPI link was displayed. Actual payment confirmation must come from a verified gateway or authorized bank reconciliation process.
+
+# PART 4 – APPROVAL CENTRE
+
+Create one centralised APPROVAL CENTRE in Admin.
+
+All pending approvals must appear in one place with counts and priority.
+
+Create separate approval categories:
+
+1. New Shopkeeper Registration
+2. New Employee / User Creation
+3. Employee Role Changes
+4. Permission Changes
+5. Product Creation
+6. Product Edit / Price Change
+7. Product Deactivation
+8. Shopkeeper Profile Changes
+9. KYC Verification
+10. Order Correction Requests
+11. Order Unlock Requests
+12. Packing Shortage / Extra Item Requests
+13. Delivery Reassignment
+14. Partial / Failed Delivery
+15. Payment Verification
+16. Expense Approval
+17. Cash / Collection Closing Verification
+18. Scheme Approval
+19. Website Design / Homepage Publishing
+20. Catalogue PDF Publishing
+21. Refund / Payment Reversal Requests
+22. Special Admin Exceptions
+
+Every approval record must display:
+
+- Request ID
+- Request Type
+- Requested By
+- Request Date and Time
+- Related Order / Product / User
+- Previous Information
+- Requested New Information
+- Attached Photo / Document
+- Reason
+- Assigned Approver
+- Priority
+- Current Status
+
+Actions:
+
+- Approve
+- Reject
+- Request Correction
+- Assign Approver
+- Add Internal Remark
+- View History
+
+Approval must be recorded with approver ID, date, time and remarks.
+
+Never allow users to approve their own requests unless an explicitly configured and audited exception exists.
+
+## Approval Workflow Settings
+
+Admin must configure approval rules by module and role.
+
+Examples:
+
+Salesman → Biller / Admin approval.
+
+Packer → Authorized Biller / Admin approval.
+
+Delivery Boy → Biller / Admin verification.
+
+Biller → Admin / Super Admin approval.
+
+Website Manager → Admin approval before publishing.
+
+Shopkeeper → Admin approval for registration and restricted profile changes.
+
+Admin should be able to configure:
+
+- Single-level approval
+- Multi-level approval
+- Auto-assignment
+- Approval deadline
+- Reminder notification
+- Escalation to higher authority
+- Approval limit by role
+- Approver replacement
+
+Do not use a generic approval button that approves unrelated actions. Every approval must be linked to its actual record and operation.
+
+# PART 5 – PRODUCT PRICE VISIBILITY MANAGER
+
+Create a dedicated Admin menu:
+
+PRODUCT PRICE & AMOUNT VISIBILITY CONTROL
+
+Admin must control exactly who can see product rates and amounts.
+
+Create a permission matrix for:
+
+- Shopkeeper
+- Salesman
+- Biller
+- Packer
+- Delivery Boy
+- Website Manager
+- Admin
+- Super Admin
+
+Create independent permissions for:
+
+1. Product Selling Rate
+2. Product Purchase Rate
+3. Order Product-wise Amount
+4. Estimated Order Total
+5. Final Invoice Amount
+6. BUSY Invoice Amount Reference
+7. Discount Information
+8. Collection Amount
+9. Payment Amount
+10. Export Price Information
+11. Print Price Information
+
+Each permission must support View / Hide / Restricted Access.
+
+IMPORTANT DEFAULT RULES:
+
+SHOPKEEPER:
+- Never show product selling rate.
+- Never show purchase rate.
+- Never show order amount or estimated total.
+- Never show credit limit, available credit limit or remaining credit limit.
+- Hide all such information in dashboard, catalogue, cart, order history, notifications, APIs and exports.
+
+SALESMAN:
+- Show authorized selling rate.
+- Show product quantity and product-wise estimated amount.
+- Show estimated total for manually entered orders.
+- Never show purchase rate, cost, margin or profit.
+- For handwritten Photo Orders, do not automatically calculate an amount from the photograph.
+
+BILLER:
+- Show authorized selling rate and order amount.
+- Show invoice reference information as permitted by Admin.
+- Admin can enable or disable individual amount-related permissions.
+
+PACKER:
+- No product rates or order amounts.
+- Show only product, quantity, packaging and packing instructions.
+
+DELIVERY BOY:
+- No selling rates, purchase rates, order amounts or profit.
+- Show delivery and collection instructions only.
+
+ADMIN / SUPER ADMIN:
+- Access according to configured permissions.
+- Super Admin can configure all visibility permissions.
+
+Website Manager must not gain access to confidential rates merely because they can edit the website.
+
+IMPORTANT TECHNICAL REQUIREMENT:
+
+Do not simply hide prices using frontend CSS or conditional display.
+
+Enforce role permissions at backend API, database query and export level. Unauthorized users must not receive hidden price information in API responses.
+
+Keep permission changes in audit history.
+
+# PART 6 – SALESMAN PHOTO ORDER BOOKING
+
+Create two order booking options in the Salesman Panel:
+
+OPTION 1: MANUAL ORDER BOOKING
+
+Salesman selects products, quantities and authorized selling rates.
+
+Show product-wise estimated amount and total as per permissions.
+
+OPTION 2: HANDWRITTEN ORDER PHOTO UPLOAD
+
+Add a large visible button:
+
+UPLOAD HANDWRITTEN ORDER PHOTO
+
+Salesman must be able to:
+
+- Take a photograph using mobile camera.
+- Upload from gallery.
+- Upload from desktop.
+- Upload multiple pages.
+- Preview and zoom.
+- Crop and rotate.
+- Add optional remarks.
+- Select shopkeeper and village.
+- Submit the photo as an order.
+
+Save original photograph permanently against the order.
+
+IMPORTANT:
+
+Do not implement AI OCR, handwriting recognition, automatic product detection, automatic quantity extraction or automatic price calculation.
+
+The photograph is the original handwritten order proof.
+
+Salesman should not be forced to manually enter every product in a photo order.
+
+After submission, Biller and Packer must be able to view the original photograph.
+
+# PART 7 – PACKER PHOTO-BASED AND MANUAL PRODUCT ENTRY
+
+Create two ways to process photo orders.
+
+OPTION A: PACKER DIRECTLY PACKS FROM PHOTO
+
+Packer opens the order and views the original handwritten photograph.
+
+Packer manually identifies the products and packs the required goods.
+
+Packer may enter:
+
+- Selected Product
+- Quantity
+- Carton / Loose Pieces
+- Packed Quantity
+- Shortage
+- Extra Item
+- Damaged Item
+- Packing Remarks
+
+OPTION B: PACKER ENTERS PRODUCTS FROM PHOTO
+
+Provide a button:
+
+ENTER ITEMS FROM PHOTO
+
+Packer views the photo on one side and product selection form on the other side.
+
+Packer can manually select products from the Product Master and enter quantities.
+
+Product selection and quantity entry are optional for workflows where the Packer directly packs from the photograph.
+
+Support both workflows.
+
+Packer must not see selling price, purchase rate, margin or order amount.
+
+Packing completion should record:
+
+- Packer Name and ID
+- Start Time
+- Completion Time
+- Products and quantities recorded
+- Shortage / extra item information
+- Packing photos
+- Remarks
+
+If Packer has completed packing, Biller must see the Packer's identity and packing details.
+
+Do not show Self Packing option after another Packer has already completed packing.
+
+# PART 8 – BILLER PHOTO-BASED ITEM ENTRY AND BILLING
+
+Create two processing options for Biller:
+
+OPTION A: BILLER ENTERS PRODUCTS FROM ORIGINAL PHOTO
+
+Biller opens the original handwritten order photograph.
+
+Provide a split-screen layout:
+
+LEFT SIDE:
+Original handwritten photo with zoom, rotate and download.
+
+RIGHT SIDE:
+Product search, product selection, quantity entry and order processing.
+
+Biller can manually select each product and enter quantity.
+
+OPTION B: USE PACKER-ENTERED PRODUCT DETAILS
+
+If Packer has already entered product details, Biller can view those details and process them without entering everything again.
+
+Biller can correct product/quantity details only with proper permissions and recorded reason.
+
+Provide:
+
+- Manual product selection
+- Product search
+- Quantity and carton details
+- Shortage handling
+- Extra item handling
+- Order verification
+- Correction request
+- Packing status
+- BUSY invoice reference entry
+- Invoice PDF upload
+
+Do not force the Biller to manually enter products again if Packer has already recorded and verified them.
+
+Do not generate duplicate invoices.
+
+# PART 9 – BUSY ENTERPRISES 21 INVOICE INTEGRATION BOUNDARY
+
+BUSY Enterprises 21 remains the official accounting and GST billing system.
+
+ERP must not create a duplicate GST accounting system.
+
+Biller enters:
+
+- BUSY Invoice Number
+- Invoice Date
+- Invoice Amount (reference only)
+- Original BUSY Invoice PDF
+- Optional Document Reference
+- Remarks
+
+ERP stores the original invoice reference and PDF.
+
+ERP must not independently calculate GST invoices, purchase bills, supplier accounting, P&L, bank reconciliation or final accounting ledgers.
+
+# PART 10 – COMPLETE WEBSITE DESIGN MANAGER PORTAL
+
+Create a separate login and dedicated portal:
+
+WEBSITE & DESIGN MANAGER
+
+This portal must not be limited to changing company name or logo.
+
+It must function as a full Website Content Management System.
+
+Admin creates Website Manager login and controls permissions.
+
+Website Manager dashboard must have:
+
+1. Website Overview
+2. Homepage Editor
+3. Header & Footer Editor
+4. Banner & Slider Manager
+5. Product Display Manager
+6. Category Display Manager
+7. Catalogue PDF Manager
+8. Scheme & Offer Page Designer
+9. About Us Editor
+10. Contact Us Editor
+11. Website Menu Manager
+12. Page Layout Manager
+13. Theme & Colour Settings
+14. Mobile Preview
+15. Desktop Preview
+16. Publish / Unpublish
+17. Change History
+18. Approval Status
+
+# PART 11 – FULL HOMEPAGE EDITOR
+
+Create a proper visual homepage editing interface.
+
+Website Manager must be able to visually edit the homepage.
+
+Do not limit the portal to text fields.
+
+Create a section-based visual editor.
+
+Every section should support:
+
+- Add Section
+- Edit Section
+- Delete Section
+- Duplicate Section
+- Reorder Section
+- Enable / Disable Section
+- Change Background
+- Change Images
+- Change Heading
+- Change Description
+- Change Button Text
+- Change Button Link
+- Desktop Preview
+- Mobile Preview
+
+Homepage sections:
+
+1. Header and Company Logo
+2. Navigation Menu
+3. Main Hero Banner
+4. Promotional Slider
+5. Company Introduction
+6. Product Categories
+7. Featured Products
+8. Company / Brand Showcase
+9. Download Catalogue
+10. Current Schemes
+11. Business Activities
+12. Contact / Enquiry Section
+13. Footer
+
+## PRODUCT DISPLAY PATTERN
+
+Website Manager must choose how products appear on the homepage.
+
+Provide layouts:
+
+- Grid Layout
+- Horizontal Slider
+- Product Carousel
+- Category-wise Sections
+- Featured Product Cards
+- Brand-wise Sections
+- Compact Product List
+
+Allow changing:
+
+- Number of columns
+- Number of visible products
+- Product image ratio
+- Product card style
+- Section heading
+- Section background
+- Product sorting
+- Mobile layout
+- Desktop layout
+
+Allow selection of which products are visible on the homepage.
+
+Product selection must come from Product Master. Do not create duplicate products for website display.
+
+Preview all changes before publishing.
+
+# PART 12 – CATALOGUE PDF MANAGEMENT
+
+The existing website dashboard already contains a Catalogue PDF option.
+
+Make it fully functional.
+
+Add a dedicated Admin section:
+
+CATALOGUE PDF MANAGER
+
+Admin / Authorized Website Manager can:
+
+- Upload Catalogue PDF
+- Replace Existing PDF
+- Upload Multiple Catalogue PDFs
+- Enter Catalogue Title
+- Add Description
+- Add Category / Brand
+- Upload Cover Image
+- Set Display Order
+- Activate / Deactivate
+- Publish / Unpublish
+- Set Start and Expiry Date
+- Preview PDF
+- Download Test
+- View Download Count
+
+Website must display published catalogue PDFs.
+
+Any visitor should be able to download a PDF if Admin has enabled Public Download.
+
+Also provide access control options:
+
+- Public Download
+- Login Required
+- Selected User Roles Only
+
+Do not expose unpublished or private documents through direct file URLs.
+
+Uploaded PDFs must be stored securely and remain available after refresh.
+
+# PART 13 – WEBSITE HOMEPAGE DESIGN QUALITY
+
+Redesign the public homepage to look like a professional FMCG distribution and manufacturing company website.
+
+Use the established Monika Industries brand identity.
+
+Maintain the existing original company logo unchanged.
+
+Use the previously supplied premium colour theme:
+
+- Midnight Navy #142B3B
+- Deep Ocean Blue #203F52
+- Peacock Teal #13A89E
+- Champagne Gold #E5B86B
+- Warm Ivory #F5F4EF
+- White #FFFFFF
+- Charcoal #24323A
+- Slate Grey #74828A
+
+Homepage must be clean, premium, modern and easy to navigate.
+
+Do not overcrowd the homepage.
+
+Use professional product images, clear section spacing, attractive banners, modern product cards, readable text and consistent buttons.
+
+Company introduction should explain that Monika Industries operates in FMCG distribution, paper product manufacturing and disposable item trading.
+
+Include clear sections for:
+
+- Our Products
+- Our Brands
+- Our Distribution Network
+- Paper Product Manufacturing
+- Latest Schemes
+- Download Catalogue
+- Contact Us
+
+Make homepage responsive for mobile and desktop.
+
+Do not use random stock images as actual Monika Industries products. Use uploaded Product Master images wherever available.
+
+# PART 14 – WEBSITE DESIGN APPROVAL & PUBLISHING
+
+Website Manager should not automatically publish sensitive changes if Admin approval is enabled.
+
+Create:
+
+- Draft
+- Submit for Approval
+- Approved
+- Rejected
+- Published
+- Unpublished
+
+Admin can compare previous and new versions before approving.
+
+Provide Preview Before Publish.
+
+Keep complete publishing history, editor identity and timestamp.
+
+Admin must be able to restore a previous published homepage version.
+
+# PART 15 – BILLER ADVANCED WORKSPACE
+
+Upgrade Biller Panel with:
+
+- All Incoming Orders
+- Photo Orders
+- Manual Orders
+- Orders Waiting for Packing
+- Orders Packed
+- Orders Waiting for Billing
+- BUSY Invoice Upload
+- Delivery Assignment
+- Payment Verification (if authorized)
+- Collection Verification
+- Expense Management
+- Daily Closing
+- Salesman-wise Orders
+- Shopkeeper Self-Orders
+- Correction Requests
+- Order History
+
+Biller must see whether Packer has completed the order.
+
+If packing is complete, show packer name and packing details.
+
+If packing is not started, show Assign Packer and authorized Self Packing options.
+
+If packing is in progress, show assigned Packer and status.
+
+Biller can assign one or multiple completed orders to a Delivery Boy.
+
+# PART 16 – NOTIFICATION SYSTEM
+
+Create a central Notification Manager.
+
+Admin can create notifications for:
+
+- All Shopkeepers
+- Selected Shopkeepers
+- All Salesmen
+- Selected Employees
+- Biller
+- Packer
+- Delivery Boy
+- Website Manager
+
+Support:
+
+- Popup
+- Dashboard Banner
+- Notification Centre
+- Important Alert
+- Scheme Announcement
+- Approval Reminder
+- Payment Status
+- Order Status
+
+Admin can schedule, publish, pause and expire notifications.
+
+Track read / unread status.
+
+# PART 17 – ADMIN DASHBOARD LIVE MONITORING
+
+Create a professional executive dashboard with:
+
+- Total Orders
+- Pending Orders
+- Photo Orders
+- Orders Waiting for Packing
+- Orders Waiting for Billing
+- Orders Ready for Delivery
+- Delivered Orders
+- Pending Payment Verification
+- Pending Approvals
+- New Shopkeeper Registrations
+- Active Employees
+- Pending Expenses
+- Website Publishing Requests
+
+Every card must open the related filtered list.
+
+Use real database data. Never use fake sample numbers in production.
+
+Add employee-wise activity, latest orders, alerts and approval summary.
+
+# PART 18 – AUDIT LOG AND SECURITY
+
+Every sensitive action must be logged:
+
+- User Created
+- User Edited
+- Role Changed
+- Permission Changed
+- Product Created
+- Product Edited
+- Price Changed
+- Payment Verified
+- Payment Rejected
+- Approval Granted
+- Approval Rejected
+- Website Published
+- Catalogue Replaced
+- Order Unlocked
+
+Log previous value, new value, user ID, date, time, reason and related record.
+
+Protect bank information, payment references, uploaded documents and private data using proper access controls.
+
+Never store plain-text passwords or OTPs.
+
+# PART 19 – RESPONSIVE DESIGN
+
+All Admin, Biller, Packer, Salesman, Shopkeeper, Delivery Boy and Website Manager portals must work properly on:
+
+- Android Mobile
+- iPhone
+- Tablet
+- Laptop
+- Desktop
+
+Mobile pages must not look like compressed desktop pages.
+
+Use responsive sidebars, mobile navigation, touch-friendly buttons, responsive forms, image previews and mobile-friendly tables.
+
+Test widths of 320, 375, 430, 768, 1024, 1366 and 1920 pixels.
+
+Test every portal, not only the homepage or Admin Dashboard.
+
+# PART 20 – FINAL IMPLEMENTATION AND TESTING
+
+Do not finish after creating the design.
+
+Test these real workflows:
+
+1. Admin creates a new product with photo.
+2. Admin edits the existing product.
+3. Admin creates a new Shopkeeper and employee account.
+4. Admin changes user permissions.
+5. Admin hides product prices from Shopkeeper.
+6. Salesman can see authorized selling rates.
+7. Salesman uploads handwritten order photo.
+8. Packer opens the original photo and packs the goods.
+9. Packer manually enters items and quantities when required.
+10. Biller can manually enter items from the photo when required.
+11. Biller can use Packer-entered product details.
+12. Biller uploads original BUSY invoice PDF.
+13. Admin adds UPI ID and uploads QR code.
+14. Shopkeeper opens payment page and submits payment details.
+15. Admin verifies or rejects the payment.
+16. Approval Centre displays all pending requests.
+17. Website Manager edits homepage sections.
+18. Website Manager changes product display layout.
+19. Website Manager uploads Catalogue PDF.
+20. Admin approves and publishes the website changes.
+21. Public visitor downloads the published catalogue.
+22. All changes remain saved after logout and login.
+
+For each workflow, test frontend, backend API, database persistence and role permissions.
+
+Fix all broken links, buttons, forms, upload errors, permission leaks, mobile overflow and console errors.
+
+## FINAL NON-NEGOTIABLE REQUIREMENTS
+
+- Preserve existing working functionality.
+- Do not create duplicate or disconnected modules.
+- Do not create demo-only buttons.
+- Do not use localStorage as the permanent database.
+- Every form must save real data.
+- Product images and catalogue PDFs must persist.
+- Every role must have correct permissions.
+- Hidden prices must not be exposed through backend APIs.
+- Payment verification must be genuine and auditable.
+- Approval actions must record the actual approver.
+- Website Manager must have a genuine visual homepage editor.
+- Admin must have complete control over the system.
+- Super Admin must be able to manage roles, menus and permissions.
+- BUSY Enterprises 21 remains the official GST invoicing and accounting system.
+
+First show an implementation audit identifying existing features, missing features and broken features. Then implement the upgrades module by module. After implementation, provide a completion report with working features, database changes, permissions tested and remaining issues.
+
+Do not merely describe what should be done. Implement and test the actual existing project.
